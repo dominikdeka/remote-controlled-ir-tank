@@ -18,15 +18,17 @@ block_wall = 2.4;
 edge_r = 2.5;
 btn_panel_t = 3;
 btn_spacing = 60;
+// From test/button_hole: 24.2 with the clip recesses.
 btn_hole_cl = 0.2;
 // Plate strip between the buttons, tying the plate to the front panel.
 tongue_w = 26;
 standoff_d = 7;
 joystick = pcb_part(pcb_controller_parts, "U$1");
-// [x, y, d]: rests where the PCB bottom has no pads (checked against the .brd). The
-// top-right corner has Nano pins, so that rest sits further in. The joystick is
-// pressed down to click, so it gets one too.
-rests = [[4.5, 4.5, 6], [89, 53.2, 5], [joystick[3], joystick[4], 8]];
+// [x, y, d]: rests at least 3 clear of the PCB bottom pads (checked against the .brd,
+// pads, holes and vias). The bottom-left one keeps clear of the battery holder lug; the
+// top-right corner is full of Nano pins and resistor leads, so that rest sits left of
+// SV1. The joystick is pressed down to click, so it gets one too.
+rests = [[7, 3, 6], [69, 53, 5], [joystick[3], joystick[4], 8]];
 
 block_y0 = pcb_controller_size.y;
 block_d = case_size.y - block_y0;
@@ -50,6 +52,7 @@ assert(edge_r >= block_wall, "rounding thinner than the walls leaves sharp wall 
 assert(btn_nut_d + 2 * clearance <= inner_h, "button nut does not fit the block height");
 assert(btn_x[0] - btn_nut_d / 2 >= block_wall + clearance, "button nut hits the block end wall");
 assert(tongue_w / 2 + clearance <= btn_spacing / 2 - btn_nut_d / 2, "plate strip hits the button nuts");
+assert(btn_x[0] - btn_hole_d / 2 - btn_clip[1] >= block_wall + wall_min, "button clip recess cuts into the block end wall");
 echo(block_h = block_h, btn_z = btn_z, inner_h = inner_h, front_flat_h = front_flat_h);
 
 // Box from p0 to p1 with every edge rounded by r. With bed_face, the edges of the +Y face
@@ -91,7 +94,7 @@ module controller_case() {
             translate([0, 0, block_z0]) nut_trap(m3_nut_af, -block_z0 - base_plate_t + m3_nut_h + clearance, m3_nut_cl);
         }
         for (b = controller_case_buttons())
-            translate(b - [0, btn_panel_t, 0]) rotate([-90, 0, 0]) hole(btn_hole_d, btn_panel_t, btn_hole_cl);
+            translate(b - [0, btn_panel_t, 0]) rotate([-90, 0, 0]) btn_hole_cut(btn_panel_t, btn_hole_cl);
     }
 }
 

@@ -105,6 +105,7 @@ Generic 5 mm IR LED, 940 nm, 60 mW, beam angle unknown.
 | Flange thickness | 1.0 | nominal | unverified |
 | Height, flange bottom to dome top | 8.6 | nominal | unverified |
 | Lead pitch | 2.54 | nominal | ok |
+| Seat clearance on body and flange | +0.1 | `test/led_seat` (one notch) | ok |
 
 ## IR receivers
 
@@ -121,7 +122,7 @@ TSOP1730, Vishay TSOP17.. datasheet, document 82030 rev. 10 (2001), page 6 "Dime
 | Pins (GND, VS, OUT) | 0, 2.54, 7.62 | datasheet | ok |
 | Pins from back face | 1.4 | datasheet | ok |
 
-Mounting: two receivers glued back to back (back faces together), as on the prototype. Pair depth with lenses: 2 x 5.8 = 11.6. With the 5 mm seat in `test/tsop_seat`, the lens centre is 4.2 above the block top.
+Mounting: two receivers glued back to back (back faces together), as on the prototype. Pair depth with lenses: 2 x 5.8 = 11.6. With the 3 mm seat (decided: 5 covered the receivers too much), the lens centre is 6.2 above the block top.
 
 TSOP38238 is an upgrade option only (see `../../docs/hardware-upgrades.md`). It is kept as the `tsop38238` seat parameter.
 
@@ -137,7 +138,9 @@ TSOP38238 is an upgrade option only (see `../../docs/hardware-upgrades.md`). It 
 | Joystick cap top above PCB | 32 | measured | ok |
 | Joystick cap diameter | 25 | guess | measure |
 | Joystick module height above PCB (without stick) | 17 | guess | measure |
-| Arcade button panel hole | 24 | nominal | unverified |
+| Arcade button panel hole | 24 (+0.2 with clip recesses) | `test/button_hole` | ok |
+| Arcade button clips (width, reach past the hole edge) | 10, 3 | guess; the recesses fit in `test/button_hole` | ok |
+| Panel thickness behind the clips | 2 | `test/button_hole` (1.0 / 1.5 / 2.0 printed) | ok |
 | Arcade button bezel diameter | 30 | guess | measure |
 | Arcade button height above panel | 10 | guess | measure |
 | Arcade button depth from the panel front face (incl. micro switch) | 33 | guess (prototype block is 34 deep) | measure |
@@ -212,7 +215,7 @@ Measure these before the chassis design depends on them:
 - [ ] Extra Nano VIN capacitors: values, size, height, position. They are not in Eagle; keep clearance around the Nano.
 - [ ] Heights above the PCB: NRF24L01+, Nano, 7-segment, buzzer, ICs, single 18650 holder, joystick module.
 - [ ] Standoff height under the controller PCB (2 assumed, like the vehicle).
-- [ ] Arcade button: depth from the panel front face (max 34), nut diameter (max 30.4), bezel diameter (max 31.6), panel thickness 3 OK.
+- [ ] Arcade button: depth from the panel front face (max 34), nut diameter (max 30.4), bezel diameter (max 31.6), panel 3 thick, 2 behind the clips (done).
 - [ ] Marker tube outer diameter on the prototype, if the test barrels should fit the wooden block (now `od = 14` in `test/barrel_set.scad`).
 - [ ] Wire lengths from the PCB to the gun block (TSOPs, IR LED) and to the controller buttons.
 - [ ] Screw lengths: M3 for PCB and motors (motor: 18.7 + wall + nut, about M3 x 25-30). PCB: M3 x 8 (PCB 1.6 + sleeve 2 + plate 3, nut in the plate, 0.4 below it), both boards. Gun block: M3 x 8 (foot 3 + plate 3, nut in the plate). Caster: self-tapping screws 10 long (user), about 8 into the spacer behind a 2 mm caster plate (thickness is a guess); the pilot hole is 10 deep.
@@ -226,13 +229,13 @@ These come from `vehicle/assembly_preview.scad` and `controller/assembly_preview
 - Vehicle: the NRF24L01+ footprint ends 19.3 mm past the PCB front edge (y 118.8, x 17-32, about 13 mm tall). The gun block wall is 8.1 in front of it. The footprint box is 29.3 long, the module 29 nominal.
 - Gun block (`vehicle/gun_block.scad`): 40 high, 40 wide (as the caster spacer), 20 long flat top for the TSOP pair, front face raked 30 deg, so 43.1 long at the base (y 126.9-170). Printed on the wall rear face, so the barrel bore is round and square to the wall.
 - Wall: the rear 4 mm of the gun block, full plate width (100), sides sloping from the block top down to 15 at the plate edges.
-- Barrel: separate part, slid into the block; its rear end (LED, cap) is flush with the wall rear face (y 126.9), so the LED is reachable from behind. Test barrels 50 / 60 / 70 (decided): the 70 mm one ends at y 196.9, 35.6 past the block face at axis height.
-- TSOP legs: the pair sits 5 deep (bottom z 35) on two 2 mm ledges. Below is a cavity for the leg joints down to z 23.7 (1.6 above the barrel bore), so legs can be at most 11.3 long (decided: shorten them). The wires run in a 6 x 5 channel to the wall rear face, above the barrel.
+- Barrel: separate part, slid into the block (bore clearance +0.2, from `test/barrel_fit`); its rear end (LED, cap) is flush with the wall rear face (y 126.9), so the LED is reachable from behind. Test barrels 50 / 60 / 70 (decided): the 70 mm one ends at y 196.9, 35.6 past the block face at axis height.
+- TSOP legs: the pair sits 3 deep (bottom z 37) on two 2 mm ledges. Below is a cavity for the leg joints down to z 23.7 (1.6 above the barrel bore), so legs can be at most 13.3 long (decided: shorten them). The wires run in a 6 x 5 channel to the wall rear face, above the barrel.
 - Gun block mounting: 3 mm foot in front of the wall, 4x M3 (x +-25 and +-40, 8 in front of the wall rear face), nuts in traps in the base plate bottom. The foot tapers like the plate nose; the nose is 39 long (prototype about 48) so it starts just behind the wall front face.
 - Base plate (`vehicle/base_plate.scad`): one piece with both motor walls (as `test/tt_motor_mount`, 27.3 below the plate) and the caster spacer (10.8, raked front). Printed top face down. Rear axle at y 18.4 (decided): the motor walls end at the plate rear edge, the wheels stick out 14.1 behind it. The PCB H2 nut trap is above the left motor (2 mm gap), so put that nut in before the motor. Motor wire slots 5 x 10 at y 104-114, in line with each motor, between the PCB front edge and the gun block. About 70 cm3 solid.
-- PCB: 2 mm sleeves at the two holes (H1, H2) and 2 mm rests at the two other corners (no solder joints there, checked on the PCB). The rests have a 3 mm peg in a blind hole in the plate.
+- PCB: 2 mm sleeves at the two holes (H1, H2) and 2 mm rests at the two other corners. The rest under the battery holder (corner 90.2, 10.2) hit a holder solder lug on the prototype, so it moved 8 mm towards the holder centre, to (82.5, 12.4), 2.9 clear of the lug pad. The rests have a 3 mm peg in a blind hole in the plate.
 - Caster (y 146.8) sits under the gun block. It is held by 4 self-tapping screws from below in 2 mm pilot holes, 10 deep (decided). A 0.15 ring slit 1.6 out from each hole makes the slicer print walls around it instead of infill. The spacer front face is raked 30 deg (leans back going down, as on the prototype); its top reaches the plate front edge (y 170). It is as long as the gun block (from y 126.9), and the caster plate sits at its front end.
 - Vehicle: with `motor_top_gap` = 2, the top motor nut trap clears the plate (flat about 1.9 below it). With 0 it touched the plate.
 - Controller: case 100 x 90 (decided), so the button block is 34 deep, as on the prototype. It fits the guessed button depth (33).
 - Controller case (`controller/case.scad`): one piece, printed on the block front face, so the button holes are round and the standoffs are part of the plate. Block 35.6 high (z -11 to 24.6), buttons at x 20 and 80, z 6.8. The block is open at the rear and the plate stops at the PCB edge, except a 26 mm strip between the buttons. Under the plate the case is hollow but closed (2.4 walls), level with the block bottom, so it stands flat; the nuts go in through hex holes in the bottom. All outer edges are rounded 2.5; the front face edges end in a 45 deg flat on the bed.
-- Controller PCB support: 2 mm standoffs at H1, H2, and 2 mm rests at (4.5, 4.5), (89, 53.2) and under the joystick (33, 38.1). The top-right corner has Nano pins, so that rest sits further in. All rests clear the bottom pads by about 1.4 mm or more (checked against the .brd).
+- Controller PCB support: 2 mm standoffs at H1, H2, and 2 mm rests at (7, 3), (69, 53) and under the joystick (33, 38.1). The first rests at (4.5, 4.5) and (89, 53.2) were only 1.0-1.2 from a battery holder lug and a resistor lead, so they moved. All rests are now at least 3.3 clear of the bottom pads, holes and vias (checked against the .brd).

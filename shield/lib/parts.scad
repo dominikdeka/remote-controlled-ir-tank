@@ -63,6 +63,19 @@ btn_bezel_d = 30;
 btn_above_panel = 10;
 btn_depth = 33;
 btn_nut_d = 30;
+// Snap-in clips on two opposite sides: behind the hole the panel is thinned to
+// btn_clip_panel_t so the clips can spring out and catch. [width, reach past the hole
+// edge] are guesses; the thickness is from test/button_hole.
+btn_clip = [10, 3];
+btn_clip_panel_t = 2;
+
+// Panel hole with the clip recesses along X. z = 0 on the panel inner face, z = panel_t on
+// the front face, so the recesses open towards the inside.
+module btn_hole_cut(panel_t, cl, clip_panel_t = btn_clip_panel_t) {
+    hole(btn_hole_d, panel_t, cl);
+    translate([-btn_hole_d / 2 - btn_clip[1], -btn_clip[0] / 2, -eps])
+        cube([btn_hole_d + 2 * btn_clip[1], btn_clip[0], panel_t - clip_panel_t + eps]);
+}
 
 switch_body = [8.6, 3.6, 3.5];
 switch_lever = [2.0, 2.0, 4.0];

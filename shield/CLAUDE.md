@@ -68,7 +68,7 @@ Photos and estimates: `docs/photos/`, "Prototype reference" in `docs/measurement
 - Caster spacer: as long and as wide as the gun block base, front face raked, leaning back going down, as on the prototype.
 - Base plate: full width under the PCB, then a nose tapering to a flat front as wide as the gun block.
 - TT motors: gearbox and shaft at the rear, motor can forward. Mount wall inboard of the motor, nuts on the inboard face, screws through the 2 holes near the motor end.
-- Controller: case 100 x 90, one piece, printed on the button block front face. Button block on the PCB +Y edge (34 deep, open at the rear), buttons 60 apart on its front face. Block top 21 above the PCB top, case bottom 8 below the plate underside, as on the prototype. Held in the hand: closed underside (hollow, opens into the block), every outer edge rounded (`edge_r`).
+- Controller: case 100 x 90, one piece, printed on the button block front face. Button block on the PCB +Y edge (34 deep, open at the rear), buttons 60 apart on its front face; the panel is thinned behind the button snap clips (`btn_hole_cut`). Block top 21 above the PCB top, case bottom 8 below the plate underside, as on the prototype. Held in the hand: closed underside (hollow, opens into the block), every outer edge rounded (`edge_r`).
 
 ## Commands
 

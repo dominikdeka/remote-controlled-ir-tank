@@ -8,7 +8,7 @@ include <../lib/parts.scad>
 use <../vehicle/gun_block.scad>
 
 tsop = tsop1730;
-seat_depth = 5;
+seat_depth = 3;
 block_h = 12;
 // Dome radius is 2.75; the whole lens must stay above the block top.
 min_lens_above_top = 3.5;

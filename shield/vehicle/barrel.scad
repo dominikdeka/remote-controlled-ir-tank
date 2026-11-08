@@ -11,13 +11,15 @@ barrel_od = 14;
 barrel_cap_d = 9;
 barrel_cap_h = 3;
 barrel_wire_slot = [4.0, 2.0];
+// From test/led_seat (one notch).
+led_seat_cl = 0.1;
 
 function barrel_od() = barrel_od;
 
 // Longer than the LED body so the flange, not the dome, is the stop.
 led_seat_len = led_h - led_flange_h + 0.5;
 
-module barrel(len = barrel_len, bore_d = barrel_bore_d, od = barrel_od, seat_cl = clearance) {
+module barrel(len = barrel_len, bore_d = barrel_bore_d, od = barrel_od, seat_cl = led_seat_cl) {
     assert(od - barrel_cap_d >= 2 * wall_min, "barrel wall around the cap is too thin");
     assert(len > barrel_cap_h + led_flange_h + led_seat_len + 5, "barrel too short for the LED seat");
     difference() {

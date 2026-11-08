@@ -43,14 +43,14 @@ Print the coupons first, in this order, and tune `clearance` in `lib/common.scad
 |---|---|
 | `test/m3_fit` | M3 hole and nut trap clearance (0.1 to 0.4, label = tenths); done: `m3_cl` 0.3, `m3_nut_cl` 0.4 |
 | `test/pcb_standoff` | Standoff height under the PCB, nut trap from below |
-| `test/led_seat` | LED seat clearance 0.1 / 0.2 / 0.3 (notches = tenths), rear cap |
+| `test/led_seat` | LED seat clearance 0.1 / 0.2 / 0.3 (notches = tenths), rear cap; done: `led_seat_cl` 0.1 |
 | `test/tsop_seat` | Seat for two TSOP1730 glued back to back, legs straight down (set `tsop = tsop38238` for the upgrade) |
 | `test/tt_motor_mount` | TT motor holes, shaft and peg positions from the drawing |
 | `test/caster_mount` | The computed spacer height (printed on top) |
 | `test/caster_holes` | Caster hole pattern 28 x 23 on a 3 mm plate the size of the caster plate: lay the caster on it, pass M3 screws through both (done: holes match, plate is 40 x 34) |
-| `test/button_hole` | 24 mm button hole, 24.0 / 24.2 / 24.4 |
-| `test/barrel_set` | Barrels 50 / 60 / 70 mm, same bore and wall, for hit precision at distance |
-| `test/barrel_fit` | Barrel fit in the gun block bore, clearance 0.1 / 0.2 / 0.3 (notches = tenths) |
+| `test/button_hole` | 24.2 mm button hole with clip recesses, panel behind the clips 1.0 / 1.5 / 2.0 thick (label); done: `btn_clip_panel_t` 2. Turn the button so its clips sit in the recesses |
+| `test/barrel_set` | Barrels 50 / 60 / 70 mm, same bore and wall, for hit precision at distance. No caps: move the one from `test/led_seat` |
+| `test/barrel_fit` | Barrel fit in the gun block bore, clearance 0.1 / 0.2 / 0.3 (notches = tenths); done: `barrel_fit_cl` 0.2 |
 
 Barrels print muzzle down. Use a brim for all three.
 
@@ -60,10 +60,10 @@ Vehicle parts, all in print orientation, no supports:
 |---|---|
 | `vehicle/base_plate` | Top face on the bed (the motor walls and the caster spacer grow up). Print `test/tt_motor_mount`, `test/m3_fit` and `test/caster_mount` first |
 | `vehicle/pcb_standoff` | 3 sleeves and 3 rests (2 mm, one spare each); rests peg up |
-| `vehicle/gun_block` | On the wall rear face, no brim. Set `barrel_fit_cl` in `vehicle/gun_block.scad` from `test/barrel_fit` first |
+| `vehicle/gun_block` | On the wall rear face, no brim. `barrel_fit_cl` is set from `test/barrel_fit` |
 | `vehicle/barrel` | Muzzle down, with a brim |
 
-Controller case (`controller/case`): on the button block front face, no supports. Standoffs and rests are part of the case. Print `test/button_hole` first and set `btn_hole_cl` in `controller/case.scad`. Inside the block the plate edge bridges about 35 mm on each side of the middle strip. The front face edges end in a small 45 deg flat on the bed; all other outer edges are rounded (2.5 mm).
+Controller case (`controller/case`): on the button block front face, no supports. Standoffs and rests are part of the case. Button holes are 24.2 with clip recesses, 2 mm behind the clips (from `test/button_hole`). Inside the block the plate edge bridges about 35 mm on each side of the middle strip. The front face edges end in a small 45 deg flat on the bed; all other outer edges are rounded (2.5 mm).
 
 ## Components
 

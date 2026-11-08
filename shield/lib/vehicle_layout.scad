@@ -21,13 +21,19 @@ caster_spacer_rake = 30;
 // Gun block wall rear face must stay in front of the NRF24 module.
 nrf_gap = 1.0;
 
-// PCB rests at the two corners without holes (no solder joints there), mirrored from H1 and H2.
+// PCB rests at the two corners without holes, mirrored from H1 and H2.
 // [diameter, length] of the rest peg that locates it in the plate.
 pcb_rest_peg = [3, 2];
+// The rest under the battery holder corner hit a holder solder lug, so it moves this far
+// towards the holder centre (2.9 clear of the lug pad).
+battery_rest_shift = 8;
 
 centre_x = plate_x0 + plate_size.x / 2;
+battery = pcb_part(pcb_vehicle_parts, "B1");
+battery_corner = [pcb_vehicle_holes[0][1], pcb_vehicle_holes[1][2]];
+battery_dir = [battery[3], battery[4]] - battery_corner;
 pcb_rest_points = [
-    [pcb_vehicle_holes[0][1], pcb_vehicle_holes[1][2]],
+    battery_corner + battery_rest_shift * battery_dir / norm(battery_dir),
     [pcb_vehicle_holes[1][1], pcb_vehicle_holes[0][2]],
 ];
 // The gun block on top and the caster spacer below both end at the plate front edge, as a

@@ -26,9 +26,10 @@ flange_front_w = 84;
 flange_hole_x = [25, 40];
 flange_hole_y = 8;
 barrel_axis_z = 15;
+// From test/barrel_fit (two notches).
 barrel_fit_cl = 0.2;
 tsop = tsop1730;
-tsop_seat_depth = 5;
+tsop_seat_depth = 3;
 // Under the lens ends of the pair; the bodies rest on it, the legs go down between.
 tsop_ledge = 2;
 // [width, height] of the wire channel from the TSOP legs out of the wall rear face.
