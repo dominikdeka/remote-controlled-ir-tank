@@ -49,7 +49,7 @@ Print the coupons first, in this order, and tune `clearance` in `lib/common.scad
 | `test/caster_mount` | The computed spacer height (printed on top) |
 | `test/caster_holes` | Caster hole pattern 28 x 23 on a 3 mm plate the size of the caster plate: lay the caster on it, pass M3 screws through both (done: holes match, plate is 40 x 34) |
 | `test/button_hole` | 24.2 mm button hole with clip recesses, panel behind the clips 1.0 / 1.5 / 2.0 thick (label); done: `btn_clip_panel_t` 2. Turn the button so its clips sit in the recesses |
-| `test/barrel_set` | Barrels 50 / 60 / 70 mm, same bore and wall, for hit precision at distance. No caps: move the one from `test/led_seat` |
+| `test/barrel_set` | Barrels 50 / 60 / 70 mm, same bore and wall, for hit precision at distance. One cap each; the 60 mm one is the same as `vehicle/barrel` |
 | `test/barrel_fit` | Barrel fit in the gun block bore, clearance 0.1 / 0.2 / 0.3 (notches = tenths); done: `barrel_fit_cl` 0.2 |
 
 Barrels print muzzle down. Use a brim for all three.

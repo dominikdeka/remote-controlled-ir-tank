@@ -9,9 +9,9 @@ include <../lib/vehicle_layout.scad>
 use <gun_block.scad>
 
 motor_wall_t = 4;
-// [x, y] size of the motor wire slots, in front of the PCB, in line with each motor.
+// [x, y] size of the motor wire slots, at the PCB front edge, in line with each motor.
 wire_slot = [5, 10];
-wire_slot_y = 104;
+wire_slot_y = 99;
 // For the 10 mm caster screws (user value).
 caster_pilot_d = 2;
 caster_pilot_depth = 10;
@@ -104,7 +104,7 @@ assert(gun_block_wall_w() <= plate_size.x, "gun block wall wider than the plate"
 assert(plate_size.y - nose_len >= block_y + gun_block_wall_t(), "plate nose cuts under the gun block wall");
 assert(caster_y - caster_plate.y / 2 >= block_y, "caster plate overhangs the spacer rear end");
 assert(block_y + gun_block_len() <= plate_size.y, "gun block overhangs the plate front");
-assert(wire_slot_y > pcb_vehicle_size.y && wire_slot_y + wire_slot.y < block_y, "wire slot not between the PCB and the gun block");
+assert(wire_slot_y + wire_slot.y > pcb_vehicle_size.y + 5 && wire_slot_y + wire_slot.y < block_y, "wire slot not open between the PCB and the gun block");
 assert(caster_pilot_depth <= caster_spacer_h + base_plate_t - 1, "caster pilot hole breaks through the plate top");
 echo(caster_screw_max = caster_plate_t + caster_pilot_depth, caster_slit_d = 2 * caster_slit_r);
 echo(plate_underside_h = plate_underside_h, caster_spacer_h = caster_spacer_h, motor_wall_h = motor_wall_h);

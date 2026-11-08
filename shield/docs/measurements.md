@@ -23,7 +23,7 @@ Status: values tagged drawing, nominal or guess are **unverified** until a test 
 | Vehicle PCB outline | 98.73 x 99.56 | brd | ok |
 | Controller PCB outline | 100 x 55.87 | brd | ok |
 | Mounting holes, both boards | 2x 2.8 drill (M3 passes, checked) | brd | ok |
-| Standoff under PCB (leads + solder) | 2 | decided (vehicle PCB); used for the controller too | controller: check |
+| Standoff under PCB (leads + solder) | 2 | decided; verified by print (`test/pcb_standoff`), both boards | ok |
 
 ## Fasteners
 
@@ -43,25 +43,25 @@ Motor axes: "length" runs from the gearbox end to the motor end (64.4), "width" 
 
 | Value | mm | Source | Status |
 |---|---|---|---|
-| Total length (gearbox end to motor end, without tab) | 64.4 | drawing | unverified |
-| Gearbox width | 22.3 | drawing | unverified |
-| Motor clip width | 22.6 | drawing | unverified |
-| Thickness along shaft | 18.7 | drawing | unverified |
-| Shaft axis from gearbox end | 11.0 | drawing | unverified |
-| Shaft axis across width | centred | drawing (by scale) | unverified |
-| Shaft protrusion past body | 9.1 | drawing | unverified |
-| Shaft flats | 3.7 | drawing | unverified |
-| Shaft boss | 5.5 dia | drawing | unverified |
-| Mounting holes | 3x 2.8 dia, through the thickness | drawing | unverified |
-| Upper 2 holes: from shaft along length | 20.1 (31.1 - 11.0) | drawing | unverified |
-| Upper 2 holes: spacing across width | 17.7 (+-8.85) | drawing, measured by scale | unverified |
-| Tab hole: from shaft along length | -13.4 (11.0 + 2.4) | drawing | unverified |
-| Tab length past gearbox end | 5.0 | drawing | unverified |
-| Tab width | 5.7 | drawing, measured by scale | unverified |
-| Round peg on gearbox side: position from shaft | 11.2 along length | drawing, measured by scale | guess |
-| Round peg diameter | 4.0 | drawing, measured by scale | guess |
-| "7.2" on the side view | unclear (maybe the tab or the 2nd shaft end) | drawing | measure |
-| Wheel diameter | 65 | nominal (shop) | unverified |
+| Total length (gearbox end to motor end, without tab) | 64.4 | drawing | unverified (the mount does not depend on it) |
+| Gearbox width | 22.3 | drawing | verified by print (`test/tt_motor_mount`) |
+| Motor clip width | 22.6 | drawing | verified by print (`test/tt_motor_mount`) |
+| Thickness along shaft | 18.7 | drawing | verified by print (`test/tt_motor_mount`) |
+| Shaft axis from gearbox end | 11.0 | drawing | verified by print (`test/tt_motor_mount`) |
+| Shaft axis across width | centred | drawing (by scale) | verified by print (`test/tt_motor_mount`) |
+| Shaft protrusion past body | 9.1 | drawing | unverified (the mount does not depend on it) |
+| Shaft flats | 3.7 | drawing | unverified (the mount does not depend on it) |
+| Shaft boss | 5.5 dia | drawing | verified by print (`test/tt_motor_mount`) |
+| Mounting holes | 3x 2.8 dia, through the thickness | drawing | verified by print (`test/tt_motor_mount`) |
+| Upper 2 holes: from shaft along length | 20.1 (31.1 - 11.0) | drawing | verified by print (`test/tt_motor_mount`) |
+| Upper 2 holes: spacing across width | 17.7 (+-8.85) | drawing, measured by scale | verified by print (`test/tt_motor_mount`) |
+| Tab hole: from shaft along length | -13.4 (11.0 + 2.4) | drawing | verified by print (`test/tt_motor_mount`) |
+| Tab length past gearbox end | 5.0 | drawing | unverified (the mount does not depend on it) |
+| Tab width | 5.7 | drawing, measured by scale | unverified (the mount does not depend on it) |
+| Round peg on gearbox side: position from shaft | 11.2 along length | drawing, measured by scale | verified by print (`test/tt_motor_mount`) |
+| Round peg diameter | 4.0 | drawing, measured by scale | verified by print (`test/tt_motor_mount`) |
+| "7.2" on the side view | unclear (maybe the tab or the 2nd shaft end) | drawing | not needed (mount fits) |
+| Wheel diameter | 65 | nominal (shop) | verified by print (`test/caster_mount`, plate level) |
 | Wheel width | 26 | nominal (shop) | unverified |
 
 The shop page notes that the wheels wobble ("figure-eight"). The real ride height may differ from the nominal radius.
@@ -72,12 +72,12 @@ Shop: https://botland.com.pl/kola-z-oponami/7292-obrotowe-kolko-do-podwozia-robo
 
 | Value | mm | Source | Status |
 |---|---|---|---|
-| Total height | 35 | nominal (shop) | unverified |
-| Wheel diameter | 25 | nominal (shop) | unverified |
+| Total height | 35 | nominal (shop) | measured |
+| Wheel diameter | 25 | nominal (shop) | measured |
 | Mounting holes | 4x 5 dia (self-tapping screws 10 long into 2 mm pilot holes, 10 deep) | nominal (shop); screws and pilot size: user | ok |
 | Hole spacing | 28 x 23 | `test/caster_holes` | ok |
 | Mounting plate size | 40 x 34 | `test/caster_holes` (the 38 x 32 coupon was too small) | ok |
-| Mounting plate thickness | 2 | guess | measure |
+| Mounting plate thickness | 2 | measured | ok |
 
 ## Level base plate (derived)
 
@@ -92,7 +92,7 @@ caster_spacer_h   = plate_underside_h - caster_h = 45.8 - 35 = 10.8
 - `tt_top_above_axle` = max(22.3, 22.6) / 2 = 11.3: the shaft is centred in the width, so the motor reaches half its width above the axle.
 - `motor_top_gap` = 2 (decided): on the prototype an aluminium angle flange sits between the plate and the motor (`photos/vehicle_bottom.jpg`). It also keeps the top motor nut trap clear of the plate.
 - Target: level plate and a barrel parallel to the floor, so the spacer is 10.8 (decided). The prototype spacer looks thicker (about 15 mm), which tilts its plate.
-- All inputs are unverified. Recompute after measuring the wheel diameter, motor width and caster height. `test/caster_mount` prints the computed value on its top face.
+- Confirmed by `test/caster_mount` (the plate sits level with the 10.8 spacer). Recompute only if the wheels, motors or caster change.
 
 ## IR LED (barrel)
 
@@ -122,7 +122,7 @@ TSOP1730, Vishay TSOP17.. datasheet, document 82030 rev. 10 (2001), page 6 "Dime
 | Pins (GND, VS, OUT) | 0, 2.54, 7.62 | datasheet | ok |
 | Pins from back face | 1.4 | datasheet | ok |
 
-Mounting: two receivers glued back to back (back faces together), as on the prototype. Pair depth with lenses: 2 x 5.8 = 11.6. With the 3 mm seat (decided: 5 covered the receivers too much), the lens centre is 6.2 above the block top.
+Mounting: two receivers glued back to back (back faces together), as on the prototype. Pair depth with lenses: 2 x 5.8 = 11.6. With the 3 mm seat (decided: 5 covered the receivers too much; confirmed with `test/tsop_seat`), the lens centre is 6.2 above the block top.
 
 TSOP38238 is an upgrade option only (see `../../docs/hardware-upgrades.md`). It is kept as the `tsop38238` seat parameter.
 
@@ -141,9 +141,9 @@ TSOP38238 is an upgrade option only (see `../../docs/hardware-upgrades.md`). It 
 | Arcade button panel hole | 24 (+0.2 with clip recesses) | `test/button_hole` | ok |
 | Arcade button clips (width, reach past the hole edge) | 10, 3 | guess; the recesses fit in `test/button_hole` | ok |
 | Panel thickness behind the clips | 2 | `test/button_hole` (1.0 / 1.5 / 2.0 printed) | ok |
-| Arcade button bezel diameter | 30 | guess | measure |
+| Arcade button bezel diameter | 30 | measured | ok |
 | Arcade button height above panel | 10 | guess | measure |
-| Arcade button depth from the panel front face (incl. micro switch) | 33 | guess (prototype block is 34 deep) | measure |
+| Arcade button depth from the panel front face (incl. micro switch) | 33 | measured | ok |
 | Arcade button nut outer diameter | 30 | guess | measure |
 
 ## Other parts
@@ -209,16 +209,16 @@ Controller:
 
 Measure these before the chassis design depends on them:
 
-- [ ] Wheel outer diameter (decides ride height).
-- [ ] TT motor: hole positions, round peg position and size, the "7.2" value. Print `test/tt_motor_mount` and try a real motor.
-- [ ] Caster: total height, mounting plate size and thickness.
+- [x] Wheel outer diameter (decides ride height): plate level on `test/caster_mount`.
+- [x] TT motor: hole positions, round peg position and size. `test/tt_motor_mount` fits a real motor.
+- [x] Caster: total height, mounting plate size (40 x 34) and thickness (2).
 - [ ] Extra Nano VIN capacitors: values, size, height, position. They are not in Eagle; keep clearance around the Nano.
 - [ ] Heights above the PCB: NRF24L01+, Nano, 7-segment, buzzer, ICs, single 18650 holder, joystick module.
-- [ ] Standoff height under the controller PCB (2 assumed, like the vehicle).
-- [ ] Arcade button: depth from the panel front face (max 34), nut diameter (max 30.4), bezel diameter (max 31.6), panel 3 thick, 2 behind the clips (done).
+- [x] Standoff height under the controller PCB: 2, like the vehicle.
+- [x] Arcade button: bezel 30 (max 31.6), depth 33 (max 34), panel 3 thick, 2 behind the clips; snap-in, no nut.
 - [ ] Marker tube outer diameter on the prototype, if the test barrels should fit the wooden block (now `od = 14` in `test/barrel_set.scad`).
 - [ ] Wire lengths from the PCB to the gun block (TSOPs, IR LED) and to the controller buttons.
-- [ ] Screw lengths: M3 for PCB and motors (motor: 18.7 + wall + nut, about M3 x 25-30). PCB: M3 x 8 (PCB 1.6 + sleeve 2 + plate 3, nut in the plate, 0.4 below it), both boards. Gun block: M3 x 8 (foot 3 + plate 3, nut in the plate). Caster: self-tapping screws 10 long (user), about 8 into the spacer behind a 2 mm caster plate (thickness is a guess); the pilot hole is 10 deep.
+- [ ] Screw lengths: M3 for PCB and motors (motor: 18.7 + wall + nut, about M3 x 25-30). PCB: M3 x 8 (PCB 1.6 + sleeve 2 + plate 3, nut in the plate, 0.4 below it), both boards. Gun block: M3 x 8 (foot 3 + plate 3, nut in the plate). Caster: self-tapping screws 10 long (user), about 8 into the spacer behind the 2 mm caster plate; the pilot hole is 10 deep.
 
 ## Layout notes from the previews
 
@@ -230,12 +230,12 @@ These come from `vehicle/assembly_preview.scad` and `controller/assembly_preview
 - Gun block (`vehicle/gun_block.scad`): 40 high, 40 wide (as the caster spacer), 20 long flat top for the TSOP pair, front face raked 30 deg, so 43.1 long at the base (y 126.9-170). Printed on the wall rear face, so the barrel bore is round and square to the wall.
 - Wall: the rear 4 mm of the gun block, full plate width (100), sides sloping from the block top down to 15 at the plate edges.
 - Barrel: separate part, slid into the block (bore clearance +0.2, from `test/barrel_fit`); its rear end (LED, cap) is flush with the wall rear face (y 126.9), so the LED is reachable from behind. Test barrels 50 / 60 / 70 (decided): the 70 mm one ends at y 196.9, 35.6 past the block face at axis height.
-- TSOP legs: the pair sits 3 deep (bottom z 37) on two 2 mm ledges. Below is a cavity for the leg joints down to z 23.7 (1.6 above the barrel bore), so legs can be at most 13.3 long (decided: shorten them). The wires run in a 6 x 5 channel to the wall rear face, above the barrel.
+- TSOP legs: the pair sits 3 deep (bottom z 37, confirmed with `test/tsop_seat` and the real receivers) on two 2 mm ledges. Below is a cavity for the leg joints down to z 23.7 (1.6 above the barrel bore), so legs can be at most 13.3 long (decided: shorten them). The wires run in a 6 x 5 channel to the wall rear face, above the barrel.
 - Gun block mounting: 3 mm foot in front of the wall, 4x M3 (x +-25 and +-40, 8 in front of the wall rear face), nuts in traps in the base plate bottom. The foot tapers like the plate nose; the nose is 39 long (prototype about 48) so it starts just behind the wall front face.
-- Base plate (`vehicle/base_plate.scad`): one piece with both motor walls (as `test/tt_motor_mount`, 27.3 below the plate) and the caster spacer (10.8, raked front). Printed top face down. Rear axle at y 18.4 (decided): the motor walls end at the plate rear edge, the wheels stick out 14.1 behind it. The PCB H2 nut trap is above the left motor (2 mm gap), so put that nut in before the motor. Motor wire slots 5 x 10 at y 104-114, in line with each motor, between the PCB front edge and the gun block. About 70 cm3 solid.
+- Base plate (`vehicle/base_plate.scad`): one piece with both motor walls (as `test/tt_motor_mount`, 27.3 below the plate) and the caster spacer (10.8, raked front). Printed top face down. Rear axle at y 18.4 (decided): the motor walls end at the plate rear edge, the wheels stick out 14.1 behind it. The PCB H2 nut trap is above the left motor (2 mm gap), so put that nut in before the motor. Motor wire slots 5 x 10 at y 99-109, in line with each motor, starting at the PCB front edge (moved 5 closer to the motors, decided), about 27 from the motor front end. About 70 cm3 solid.
 - PCB: 2 mm sleeves at the two holes (H1, H2) and 2 mm rests at the two other corners. The rest under the battery holder (corner 90.2, 10.2) hit a holder solder lug on the prototype, so it moved 8 mm towards the holder centre, to (82.5, 12.4), 2.9 clear of the lug pad. The rests have a 3 mm peg in a blind hole in the plate.
 - Caster (y 146.8) sits under the gun block. It is held by 4 self-tapping screws from below in 2 mm pilot holes, 10 deep (decided). A 0.15 ring slit 1.6 out from each hole makes the slicer print walls around it instead of infill. The spacer front face is raked 30 deg (leans back going down, as on the prototype); its top reaches the plate front edge (y 170). It is as long as the gun block (from y 126.9), and the caster plate sits at its front end.
 - Vehicle: with `motor_top_gap` = 2, the top motor nut trap clears the plate (flat about 1.9 below it). With 0 it touched the plate.
-- Controller: case 100 x 90 (decided), so the button block is 34 deep, as on the prototype. It fits the guessed button depth (33).
+- Controller: case 100 x 90 (decided), so the button block is 34 deep, as on the prototype. It fits the button depth (33, measured).
 - Controller case (`controller/case.scad`): one piece, printed on the block front face, so the button holes are round and the standoffs are part of the plate. Block 35.6 high (z -11 to 24.6), buttons at x 20 and 80, z 6.8. The block is open at the rear and the plate stops at the PCB edge, except a 26 mm strip between the buttons. Under the plate the case is hollow but closed (2.4 walls), level with the block bottom, so it stands flat; the nuts go in through hex holes in the bottom. All outer edges are rounded 2.5; the front face edges end in a 45 deg flat on the bed.
 - Controller PCB support: 2 mm standoffs at H1, H2, and 2 mm rests at (7, 3), (69, 53) and under the joystick (33, 38.1). The first rests at (4.5, 4.5) and (89, 53.2) were only 1.0-1.2 from a battery holder lug and a resistor lead, so they moved. All rests are now at least 3.3 clear of the bottom pads, holes and vias (checked against the .brd).
