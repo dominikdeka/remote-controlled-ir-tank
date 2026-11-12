@@ -4,7 +4,7 @@
 #define CE_PIN   A1
 #define CSN_PIN A0
 
-byte veh_no = 0; //set vehicle number before uploading 
+byte veh_no = 4; //set vehicle number before uploading 
 
 uint64_t pipes[] = {
     0xB00B1E5000LL, // 0
