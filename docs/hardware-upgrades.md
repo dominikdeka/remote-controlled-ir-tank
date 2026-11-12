@@ -11,6 +11,7 @@ The current hardware works. These are optional upgrades for a future PCB v2 or a
 | IR LED, generic 5 mm 940 nm 60 mW | Beam angle not specified, likely wide. The barrel does most of the beam shaping. | Narrow-angle 940 nm LED, for example Vishay TSAL6100 (+-10 deg). Optional later: collimating lens in the barrel. | No PCB change, same 5 mm package. |
 | 74ALS08 (combines the two receiver outputs) | Old ALS logic family, harder to buy. | 74HC08, same DIP-14 pinout. | Drop-in. |
 | 2S 18650 pack, no BMS | Only protection is the low-battery LED (7.6 V). No balancing, no cutoff. | 2S BMS board, or protected cells. | Protected cells are longer (about 67-70 mm) and may not fit the Keystone 1049 holder. BMS needs space in the body. |
+| TSOP supply, no filter | TSOPs share the 5 V rail with the 74HC595 and L293D logic. Switching noise on the rail makes their AGC lower the gain (multiplexing the display cut the range, now fixed in firmware). | RC filter per TSOP datasheet: 100 ohm in series + 4.7 uF to GND, close to the receivers. | PCB change, or solder on the TSOP wires. |
 | Extra capacitors on Nano VIN (ceramic + electrolytic) | Added by hand, not in the Eagle design. | Add them to the schematic in PCB v2. | PCB change. |
 
 ## Controller
@@ -29,4 +30,4 @@ An ESP32 board with a built-in radio (ESP-NOW) could replace both the Nano and t
 
 ## Software
 
-The vehicle firmware uses the legacy IRremote 2.x API. Moving to IRremote 3.x+ needs code changes (see root CLAUDE.md).
+The vehicle firmware uses IRremote 4.x.

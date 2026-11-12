@@ -26,13 +26,7 @@ int channels[] = {
 
 const uint64_t pipe = pipes[veh_no];
 const int wifi_chanel = channels[veh_no];
-RF24 radio(CE_PIN, CSN_PIN); 
-
-// int recvPin = A2;
-// IRrecv irrecv(recvPin);
-decode_results results;
-
-// IRsend irsend;
+RF24 radio(CE_PIN, CSN_PIN);
 
 // 74HC595 (shift register) pins
 byte latchPin = 6;
@@ -43,6 +37,21 @@ byte batteryLedPin = 0;
 byte buzzerPin = 1;
 //7segments pins
 byte digitsPins[3] = {2,8,7};
+byte unitsDigitPin = 7;
+
+const byte symbols[] = {
+    B00010100, // 0
+    B10110111, // 1
+    B00101100, // 2
+    B00100101, // 3
+    B10000111, // 4
+    B01000101, // 5
+    B01000100, // 6
+    B00110111, // 7
+    B00000100, // 8
+    B00000101, // 9
+    B11111111  // blank
+};
 
 byte motorADigitalPin = A4;
 byte motorAPWMPin = 9;
@@ -66,10 +75,11 @@ int shot_counter = 0;
 unsigned long last_shot_time = -5000;
 boolean display_on = true;
 unsigned long last_blink = -500;
+int last_button_a = 0;
 
 void setup() {
   IrReceiver.begin(IR_RECV_PIN);
-  IrSender.begin(IR_SEND_PIN, false, 0); // Start with IR_SEND_PIN -which is defined in PinDefinitionsAndMore.h- as send pin and enable feedback LED at default feedback LED pin
+  IrSender.begin(IR_SEND_PIN, false, 0);
 
   for (int i = 0; i < 3; i++) {
     pinMode(digitsPins[i], OUTPUT);
@@ -139,24 +149,23 @@ void loop() {
     int joystickY = data[1];
     int button1 = data[2]; 
     int button2 = data[3];  
-    int button3 = data[4]; 
+    int button3 = data[4];
+    // The pad resends every 100 ms, so fire only on the press, not while A is held.
+    boolean fire_pressed = button2 && !last_button_a;
+    last_button_a = button2;
     if(shot_counter < lives){
-
+      speedlimit = button3 ? 180 : 70;
       drive(joystickX, joystickY);
-      
-      if(button2 && millis() - last_shot_time > shot_delay){
+
+      if(fire_pressed && millis() - last_shot_time > shot_delay){
+        // Keeps a reflection of our own shot from counting as a hit on us.
+        IrReceiver.stop();
         delay(10);
         IrSender.sendNEC(0x0102, 0x34, 0);
         delay(20);
-        
-        // irrecv.enableIRIn();
         iShot();
+        IrReceiver.start();
         last_shot_time = current_millis;
-      }
-      if(button3){
-        speedlimit = 180;
-      } else {
-        speedlimit = 70;
       }
     }
 //    if(button1){
@@ -167,12 +176,14 @@ void loop() {
 
   if (IrReceiver.decode()) {
     if (IrReceiver.decodedIRData.protocol == NEC && IrReceiver.decodedIRData.command == 0x34) {
-      iAmShoted();
-      shot_counter = shot_counter < lives ? shot_counter + 1 : shot_counter ;
+      if (shot_counter < lives) {
+        iAmShoted();
+        shot_counter++;
+      }
     } else if (IrReceiver.decodedIRData.protocol == JVC && IrReceiver.decodedIRData.command == 0xC1){
-      shot_counter--;
+      if (shot_counter > 0) shot_counter--;
     }
-    IrReceiver.resume(); // Do it here, to preserve raw data for printing with printIRResultRawFormatted()
+    IrReceiver.resume();
   }
 
 }
@@ -244,57 +255,20 @@ void engineControl(byte engine, byte direction, byte speed){
   }
 }
 
-void resetOutput(){
-  for (int i = 0; i < 3; i++) {
-    digitalWrite(digitsPins[i], LOW);
-  }
-}
 void counterOff(){
-  for (int i = 0; i < 3; i++) {
-    digitalWrite(digitsPins[i], LOW);
-  }
+  digitalWrite(unitsDigitPin, LOW);
 }
 
+// One static digit, 74HC595 written only on change: multiplexing switched the segment
+// lines every loop and that noise cut the TSOP range.
 void printNumber(int number){
-    byte hundreds = number / 100;
-    byte dozens = (number - hundreds * 100) / 10;
-    byte oneness = number - hundreds * 100 - dozens * 10;
-
-    byte digits[] = {hundreds, dozens, oneness};
-    printDigits(digits);
-
-}
-
-void printDigits(byte digits[]) {
-    const byte digits_count = 3;
-    static byte count = 0;
-
-    const byte symbols[] = {
-        B00010100, // 0
-        B10110111, // 1
-        B00101100, // 2
-        B00100101, // 3
-        B10000111, // 4
-        B01000101, // 5
-        B01000100, // 6
-        B00110111, // 7
-        B00000100, // 8
-        B00000101, // 9
-        B11111111  // blank
-    };
-
-    for (byte i = 0; i < digits_count; i++) {
-        digitalWrite(digitsPins[i], LOW);
-    }
-
-    byte digit = digits[count];
-    if (digit > 10) digit = 10;
-
+  static int shown = -1;
+  if (number != shown) {
+    byte digit = number >= 0 && number <= 9 ? number : 10;
     digitalWrite(latchPin, LOW);
     shiftOut(dataPin, clockPin, LSBFIRST, symbols[digit]);
     digitalWrite(latchPin, HIGH);
-
-    digitalWrite(digitsPins[count], HIGH);
-
-    count = (count + 1) % digits_count;
+    shown = number;
+  }
+  digitalWrite(unitsDigitPin, HIGH);
 }
