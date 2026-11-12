@@ -3,9 +3,11 @@
 
 #define CE_PIN   A1
 #define CSN_PIN A0
+#define IR_SEND_PIN         3
+#define IR_RECV_PIN         A2
 
 byte veh_no = 4; //set vehicle number before uploading 
-
+byte lives = 3;
 uint64_t pipes[] = {
     0xB00B1E5000LL, // 0
     0xE8E8F0F0E1LL, // 1
@@ -26,11 +28,11 @@ const uint64_t pipe = pipes[veh_no];
 const int wifi_chanel = channels[veh_no];
 RF24 radio(CE_PIN, CSN_PIN); 
 
-int recvPin = A2;
-IRrecv irrecv(recvPin);
+// int recvPin = A2;
+// IRrecv irrecv(recvPin);
 decode_results results;
 
-IRsend irsend;
+// IRsend irsend;
 
 // 74HC595 (shift register) pins
 byte latchPin = 6;
@@ -51,7 +53,8 @@ const byte BACKWARD = 1;
 const byte LEFT = 1;
 const byte RIGHT = 0;
 
-int turning_strength = 120;
+int speedlimit = 70;
+int turning_strength = 80;
 int sensitivity = 10;
 
 //game conf vars
@@ -65,8 +68,8 @@ boolean display_on = true;
 unsigned long last_blink = -500;
 
 void setup() {
-  pinMode(recvPin, INPUT);
-  irrecv.enableIRIn(); // Start the receiver
+  IrReceiver.begin(IR_RECV_PIN);
+  IrSender.begin(IR_SEND_PIN, false, 0); // Start with IR_SEND_PIN -which is defined in PinDefinitionsAndMore.h- as send pin and enable feedback LED at default feedback LED pin
 
   for (int i = 0; i < 3; i++) {
     pinMode(digitsPins[i], OUTPUT);
@@ -137,18 +140,23 @@ void loop() {
     int button1 = data[2]; 
     int button2 = data[3];  
     int button3 = data[4]; 
-    if(shot_counter <=5){
+    if(shot_counter < lives){
 
       drive(joystickX, joystickY);
       
       if(button2 && millis() - last_shot_time > shot_delay){
         delay(10);
-        irsend.sendJVC(0xF503, 16, 0);
+        IrSender.sendNEC(0x0102, 0x34, 0);
         delay(20);
         
-        irrecv.enableIRIn();
+        // irrecv.enableIRIn();
         iShot();
         last_shot_time = current_millis;
+      }
+      if(button3){
+        speedlimit = 180;
+      } else {
+        speedlimit = 70;
       }
     }
 //    if(button1){
@@ -157,14 +165,14 @@ void loop() {
      
   }
 
-  if (irrecv.decode(&results)) {
-    if(results.value==0xF503){
+  if (IrReceiver.decode()) {
+    if (IrReceiver.decodedIRData.protocol == NEC && IrReceiver.decodedIRData.command == 0x34) {
       iAmShoted();
-      shot_counter++;
-    } else if(results.value==0xF583){
+      shot_counter = shot_counter < lives ? shot_counter + 1 : shot_counter ;
+    } else if (IrReceiver.decodedIRData.protocol == JVC && IrReceiver.decodedIRData.command == 0xC1){
       shot_counter--;
     }
-    irrecv.resume(); // Receive the next value
+    IrReceiver.resume(); // Do it here, to preserve raw data for printing with printIRResultRawFormatted()
   }
 
 }
@@ -173,13 +181,13 @@ void drive(int x_axis, int y_axis) {
 
  
   int x_hiz = map(x_axis,0,1023,-255,255);
-  int y_hiz = map(y_axis,0,1023,-170,170);
+  int y_hiz = map(y_axis,0,1023,-1*speedlimit,speedlimit);
   
   if(abs(y_hiz) > sensitivity){
     int left_substract = x_hiz > sensitivity ? turning_strength : 0;
     int right_substract = x_hiz < -1 * sensitivity ? turning_strength : 0;
-    int speed_left = 60 + abs(y_hiz) - left_substract;
-    int speed_right = 60 + abs(y_hiz) - right_substract;
+    int speed_left = 70 + abs(y_hiz) - left_substract;
+    int speed_right = 70 + abs(y_hiz) - right_substract;
     engineControl(LEFT, y_hiz > 0 ? FORWARD : BACKWARD, speed_left > 0 ? speed_left : 0 );
     engineControl(RIGHT, y_hiz > 0 ? FORWARD : BACKWARD, speed_right > 0 ? speed_right : 0 );
   } else {
@@ -256,37 +264,37 @@ void printNumber(int number){
     printDigits(digits);
 
 }
-void printDigits(byte digits[]){
-  int digits_count = 3;
-  static int count = 0;
-  byte symbols[] = {
-    B00010100, // 0
-    B10110111, // 1
-    B00101100, // 2
-    B00100101, // 3
-    B10000111, // 4
-    B01000101, // 5
-    B01000100, // 6
-    B00110111, // 7
-    B00000100, // 8
-    B00000101, // 9
-    B11111111 // 10
-  };
 
-  for (int i = 0; i < digits_count; i++) {
-    digitalWrite(digitsPins[i], LOW);
-  }
-  byte eightBits = symbols[digits[count]];
+void printDigits(byte digits[]) {
+    const byte digits_count = 3;
+    static byte count = 0;
 
-  digitalWrite(latchPin, LOW);  // prepare shift register for data
-  shiftOut(dataPin, clockPin, LSBFIRST, eightBits); // send data
-  digitalWrite(latchPin, HIGH); // update display
+    const byte symbols[] = {
+        B00010100, // 0
+        B10110111, // 1
+        B00101100, // 2
+        B00100101, // 3
+        B10000111, // 4
+        B01000101, // 5
+        B01000100, // 6
+        B00110111, // 7
+        B00000100, // 8
+        B00000101, // 9
+        B11111111  // blank
+    };
 
-  digitalWrite(digitsPins[count], HIGH);
-  
-  count = (count + 1) % 3; 
-  for (int i = 0; i < digits_count; i++) {
-    digitalWrite(digitsPins[i], LOW);
-  }
+    for (byte i = 0; i < digits_count; i++) {
+        digitalWrite(digitsPins[i], LOW);
+    }
 
+    byte digit = digits[count];
+    if (digit > 10) digit = 10;
+
+    digitalWrite(latchPin, LOW);
+    shiftOut(dataPin, clockPin, LSBFIRST, symbols[digit]);
+    digitalWrite(latchPin, HIGH);
+
+    digitalWrite(digitsPins[count], HIGH);
+
+    count = (count + 1) % digits_count;
 }

@@ -35,6 +35,8 @@ byte batteryLedPin = 4;
 int data[5];  
 int last_data[5];  
 
+unsigned long last_sent_time = -5000;
+
 void setup() 
 {
   radio.begin();
@@ -50,6 +52,7 @@ void setup()
 int i = 0;
 void loop()   
 {
+  unsigned long current_millis = millis();
 
   //read voltage and show battery level indicator
   int sensorValue = analogRead(A5);
@@ -70,7 +73,8 @@ void loop()
     abs(last_data[1] - data[1])>10 ||
     last_data[2] != data[2] ||
     last_data[3] != data[3] ||
-    last_data[4] != data[4]){  
+    last_data[4] != data[4] ||
+    current_millis - last_sent_time > 100){  
 
     last_data[0] = data[0];
     last_data[1] = data[1];
@@ -78,6 +82,7 @@ void loop()
     last_data[3] = data[3];
     last_data[4] = data[4];
     radio.write( data, sizeof(data) ); 
-    
+    last_sent_time = current_millis;
+
   }
 }

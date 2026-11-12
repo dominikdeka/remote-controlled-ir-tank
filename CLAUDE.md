@@ -37,7 +37,7 @@ Board is not recorded in the repo (pinout fits an ATmega328 Uno/Nano class board
 **Vehicle game loop (`loop()` in `remotePlus.ino`):**
 - Battery check on A5 (voltage divider x2, low LED below 7.6 V). Controller does the same at 3.9 V without divider.
 - 3-digit 7-segment hit counter, multiplexed one digit per loop iteration through a 74HC595 shift register (`printDigits`, segment bitmasks are active-low). Display blinks during shot cooldown.
-- Driving and shooting are only allowed while `shot_counter <= 5` (more hits = vehicle is "dead").
+- Driving and shooting are only allowed while `shot_counter <= lives` (more hits = vehicle is "dead").
 - Button A fires: IR JVC code `0xF503`, 5 s cooldown (`shot_delay`). `irrecv.enableIRIn()` must be called after `irsend` because sending disables the receiver.
 - IR receive: `0xF503` = hit (counter++ with a shake/buzzer reaction), `0xF583` = counter-- (heal).
 - `drive()` does tank steering: Y sets speed/direction for both tracks, X subtracts `turning_strength` from one side.
