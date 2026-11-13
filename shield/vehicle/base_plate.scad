@@ -1,7 +1,8 @@
 // Vehicle base plate with the TT motor walls and the caster spacer in one piece.
 // Modeled in assembly orientation (see lib/vehicle_layout.scad). Printed top face down, so the
 // motor walls and the caster spacer grow up from the bed without supports.
-// PCB and gun block: M3 screws from the top, nuts in traps in the plate bottom.
+// PCB and gun block: M3 screws from the top, nuts in traps in the plate bottom. The gun
+// block also hooks into two slots (see gun_block.scad).
 // PCB standoffs and rests are separate (pcb_standoff.scad); the rests sit in blind holes.
 // Caster: self-tapping screws from below into blind pilot holes in the spacer.
 
@@ -93,6 +94,7 @@ module base_plate() {
         for (p = pcb_rest_points) translate([p.x, p.y, -pcb_rest_peg[1] - 0.5])
             cylinder(d = pcb_rest_peg[0] + clearance, h = pcb_rest_peg[1] + 0.5 + eps);
         for (p = gun_block_holes()) bottom_nut_trap(centre_x + p.x, block_y + p.y);
+        for (p = gun_block_hooks()) translate([centre_x + p.x, block_y + p.y, 0]) flange_hook_slot();
         for (p = caster_holes()) caster_screw_cut(p);
         for (x = [plate_x0 + tt_t / 2, plate_x0 + plate_size.x - tt_t / 2])
             translate([x - wire_slot.x / 2, wire_slot_y, -base_plate_t - eps]) cube([wire_slot.x, wire_slot.y, base_plate_t + 2 * eps]);
@@ -104,6 +106,11 @@ assert(gun_block_wall_w() <= plate_size.x, "gun block wall wider than the plate"
 assert(plate_size.y - nose_len >= block_y + gun_block_wall_t(), "plate nose cuts under the gun block wall");
 assert(caster_y - caster_plate.y / 2 >= block_y, "caster plate overhangs the spacer rear end");
 assert(block_y + gun_block_len() <= plate_size.y, "gun block overhangs the plate front");
+hook_slot_front_y = block_y + hook_slot_y()[1];
+plate_half_w_at_slot = plate_size.x / 2 - max(0, hook_slot_front_y - (plate_size.y - nose_len)) * (plate_size.x - nose_front_w) / 2 / nose_len;
+assert(gun_block_hooks()[1].x + hook_slot_w() / 2 + 2 * wall_min <= plate_half_w_at_slot, "hook slot too close to the plate nose edge");
+assert(gun_block_hooks()[1].x - hook_slot_w() / 2 >= caster_plate.x / 2 + wall_min, "hook foot hits the caster spacer");
+echo(hook_slot_edge_margin = plate_half_w_at_slot - gun_block_hooks()[1].x - hook_slot_w() / 2);
 assert(wire_slot_y + wire_slot.y > pcb_vehicle_size.y + 5 && wire_slot_y + wire_slot.y < block_y, "wire slot not open between the PCB and the gun block");
 assert(caster_pilot_depth <= caster_spacer_h + base_plate_t - 1, "caster pilot hole breaks through the plate top");
 echo(caster_screw_max = caster_plate_t + caster_pilot_depth, caster_slit_d = 2 * caster_slit_r);
