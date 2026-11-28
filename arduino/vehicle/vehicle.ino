@@ -6,7 +6,7 @@
 #define IR_SEND_PIN         3
 #define IR_RECV_PIN         A2
 
-byte veh_no = 4; //set vehicle number before uploading 
+byte veh_no = 4; //set vehicle number before uploading (make sure its the same on vehicle and controller)
 byte lives = 3;
 uint64_t pipes[] = {
     0xB00B1E5000LL, // 0
