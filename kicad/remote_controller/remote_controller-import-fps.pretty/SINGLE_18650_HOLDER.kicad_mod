@@ -1,0 +1,213 @@
+(footprint "SINGLE_18650_HOLDER"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Nylon 18650 Cell Holder\n\nData from Keystone Electronics drawing 1049, dated 2010-08-19")
+	(property "Reference" "REF**"
+		(at -38.5 -0.18 0)
+		(layer "F.SilkS")
+		(uuid "49ecfacf-b18b-4ecc-a793-691202f38c1f")
+		(effects
+			(font
+				(size 1.0668 1.0668)
+				(thickness 0.2032)
+			)
+			(justify left bottom)
+		)
+	)
+	(property "Value" "SINGLE_18650_HOLDER"
+		(at -38.5 20.5 0)
+		(layer "F.Fab")
+		(uuid "7f1dbf0c-84c0-4a6a-bcc2-16e28365699f")
+		(effects
+			(font
+				(size 1.0668 1.0668)
+				(thickness 0.2032)
+			)
+			(justify left top)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fcb3810f-dac1-4b81-a23a-72ee84a8f28c")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2c3a7073-32c9-432f-9519-b5788cd95623")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -38.53 19.89)
+		(end -38.53 0.43)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3903b685-06ad-48f2-9d75-125176043349")
+	)
+	(fp_line
+		(start 38.53 0.43)
+		(end 38.53 19.89)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "36567714-9754-478c-abda-7ee3b1f78547")
+	)
+	(fp_line
+		(start 38.53 19.89)
+		(end -38.53 19.89)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5c134fc1-1fd7-4d35-aa34-b2a0cac0b3c9")
+	)
+	(fp_poly
+		(pts
+			(xy 38.8 20.3) (xy -38.8 20.3) (xy -38.8 0.02) (xy 38.8 0.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.CrtYd")
+		(uuid "25a5faf9-ce29-4ecd-ac3e-a52d5cf23402")
+	)
+	(fp_line
+		(start -34 5.565)
+		(end -34 13.565)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "91351aca-d590-4aef-8278-c4a7cba58db2")
+	)
+	(fp_line
+		(start -34 13.565)
+		(end 34 13.565)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a02bfd9e-28e2-42fc-94e9-73e089c73812")
+	)
+	(fp_line
+		(start 34 5.565)
+		(end -34 5.565)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "cd484265-7698-4ed8-b14e-c0d2fc73cc22")
+	)
+	(fp_line
+		(start 34 13.565)
+		(end 34 5.565)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a829924c-2ff3-44da-9a14-6dcdeae1e348")
+	)
+	(fp_line
+		(start 38.54 0)
+		(end -38.54 0)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "6c5a1134-01d2-46a4-a72b-251fd1942c76")
+	)
+	(fp_poly
+		(pts
+			(xy -34 6.565) (xy -36 6.565) (xy -36 12.565) (xy -34 12.565)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.Fab")
+		(uuid "2042d7e5-025b-43d4-a30c-40db981b8bd1")
+	)
+	(fp_poly
+		(pts
+			(xy 36 6.565) (xy 34 6.565) (xy 34 12.565) (xy 36 12.565)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.Fab")
+		(uuid "54fd0c6d-0555-408c-a8a2-ee33175100a2")
+	)
+	(fp_text user "1(-)"
+		(at -40 10 90)
+		(layer "F.SilkS")
+		(uuid "b4bb8aa6-3c12-4af5-bbd7-b83f11de4d16")
+		(effects
+			(font
+				(size 1.49352 1.49352)
+				(thickness 0.28448)
+			)
+		)
+	)
+	(fp_text user "1(+)"
+		(at 40 10 90)
+		(layer "F.SilkS")
+		(uuid "396d4c3c-d713-4b3e-8f25-825b9b99e91c")
+		(effects
+			(font
+				(size 1.49352 1.49352)
+				(thickness 0.28448)
+			)
+		)
+	)
+	(pad "C1_N" thru_hole oval
+		(at -36.11 9.565 90)
+		(size 4.3688 2.1844)
+		(drill 1.6764)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.1016)
+		(thermal_bridge_angle 0)
+		(uuid "5755a2a2-3b07-4c9a-904b-3bb1427fbfe9")
+	)
+	(pad "C1_P" thru_hole oval
+		(at 36.11 9.565 90)
+		(size 4.3688 2.1844)
+		(drill 1.6764)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.1016)
+		(thermal_bridge_angle 0)
+		(uuid "743aef8e-e9d4-4422-8060-620fe9bef985")
+	)
+	(embedded_fonts no)
+)

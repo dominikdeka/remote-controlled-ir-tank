@@ -4,16 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Arduino-based remote-controlled tank with an IR "gun" for a multi-player shooting game. Two firmware sketches plus Eagle PCB designs for both boards. No build system, tests or linter in the repo.
+Arduino-based remote-controlled tank with an IR "gun" for a multi-player shooting game. Two firmware sketches plus PCB designs for both boards (KiCad, imported from Eagle). No build system, tests or linter in the repo.
 
 - `arduino/vehicle/vehicle.ino` - vehicle firmware (receiver, motors, IR gun, hit counter display)
 - `arduino/controller/controller.ino` - handheld controller firmware (joystick + buttons, transmitter)
-- `eagle/ir_remote_controlled_veh.*` - vehicle board schematic/layout
-- `eagle/remote_controller.*` - controller board schematic/layout
+- `kicad/ir_remote_controlled_veh/` - vehicle board schematic/layout (KiCad 10)
+- `kicad/remote_controller/` - controller board schematic/layout (KiCad 10)
+- `eagle/*.sch`, `eagle/*.brd` - original Eagle 9 designs the KiCad projects were imported from
 - `docs/hardware-upgrades.md` - optional part upgrades for a future PCB v2 (current hardware works)
 - `shield/` - 3D-printable bodies (OpenSCAD). Rules and commands in `shield/CLAUDE.md`
 
-Eagle `.sch`/`.brd` are binary-ish XML edited in Autodesk Eagle; do not hand-edit them.
+Edit the boards in KiCad, not by hand. Autodesk ended Eagle in June 2026, so the Eagle files are read-only history. `shield/tools/kicad2scad.py` (`make pcb` in `shield/`) reads the `.kicad_pcb` files, so run it after a board change to update the 3D-printed parts. The Eagle import renamed some references (`NRF24L0`, `IR0`, `BATTERY0`, `UNK7SEG0`); `shield/` uses these names.
+
+Each KiCad project keeps the symbols and footprints from the import in its own folder (`*-eagle-import.kicad_sym`, `*-import-fps.pretty`); they must stay with the project. Design rules in each `.kicad_pro` are set to JLCPCB 2-layer limits. The vehicle top-layer copper pour has no net (it was the same in Eagle).
 
 ## Building / flashing
 
