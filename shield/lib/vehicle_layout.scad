@@ -42,4 +42,4 @@ nose_front_w = caster_plate.x;
 block_y = plate_size.y - gun_block_len();
 caster_y = plate_size.y - caster_spacer_h * tan(caster_spacer_rake) - caster_plate.y / 2;
 
-assert(block_y >= pcb_part(pcb_vehicle_parts, "NRF24L")[7][3] + nrf_gap, "gun block wall hits the NRF24 module");
+assert(block_y >= pcb_part(pcb_vehicle_parts, "NRF24L0")[7][3] + nrf_gap, "gun block wall hits the NRF24 module");

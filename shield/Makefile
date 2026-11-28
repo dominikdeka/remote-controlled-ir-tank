@@ -18,15 +18,15 @@ VIEW_front := 0,0,0,65,0,145,0
 VIEW_top := 0,0,0,0,0,0,0
 VEHICLE_VIEWS := $(foreach v,side front top,$(BUILD)/vehicle/assembly_preview_$(v).png)
 # Gun block from the flange side (floor hooks) and straight from the front (decoration hooks).
-GUN_BLOCK_VIEWS := $(BUILD)/vehicle/gun_block_hooks.png $(BUILD)/vehicle/gun_block_front.png
+GUN_BLOCK_VIEWS := $(BUILD)/vehicle/gun_block_hooks.png $(BUILD)/vehicle/gun_block_front.png $(BUILD)/vehicle/gun_block_rear.png
 
-.PHONY: all stl png pcb clean
+.PHONY: all stl png pcb mascots clean
 
 all: stl png
 
 stl: $(STL)
 
-png: $(PNG) $(VEHICLE_VIEWS) $(GUN_BLOCK_VIEWS)
+png: $(PNG) $(VEHICLE_VIEWS) $(GUN_BLOCK_VIEWS) $(BUILD)/vehicle/deco_bull_front.png
 
 $(BUILD)/%.stl: %.scad
 	@mkdir -p $(@D)
@@ -50,11 +50,25 @@ $(BUILD)/vehicle/gun_block_front.png: vehicle/gun_block.scad
 	@mkdir -p $(@D)
 	$(OPENSCAD) -d $@.d --render --camera=0,0,0,35,0,180,0 $(VIEW_OPTS) -o $@ $<
 
+# From below the print is the wall rear face: TSOP gate recess, wire channel, barrel bore.
+$(BUILD)/vehicle/gun_block_rear.png: vehicle/gun_block.scad
+	@mkdir -p $(@D)
+	$(OPENSCAD) -d $@.d --render --camera=0,0,0,215,0,0,0 $(VIEW_OPTS) -o $@ $<
+
 pcb:
-	$(PYTHON) tools/brd2scad.py ../eagle/ir_remote_controlled_veh.brd pcb_vehicle lib/pcb_vehicle.scad
-	$(PYTHON) tools/brd2scad.py ../eagle/remote_controller.brd pcb_controller lib/pcb_controller.scad
+	$(PYTHON) tools/kicad2scad.py ../kicad/ir_remote_controlled_veh/ir_remote_controlled_veh.kicad_pcb pcb_vehicle lib/pcb_vehicle.scad
+	$(PYTHON) tools/kicad2scad.py ../kicad/remote_controller/remote_controller.kicad_pcb pcb_controller lib/pcb_controller.scad
+
+# Traced mascots; the picture and the trace are gitignored (licence unknown).
+mascots:
+	$(PYTHON) tools/trace_mascot.py lib/mascot_tiger_src.png lib/mascot_tiger_trace.scad tiger
 
 clean:
 	rm -rf $(BUILD)
 
 -include $(wildcard $(BUILD)/*/*.d)
+
+# Printed back face down, so looking down on the print (turned 180, horns up) is looking at the bull's face.
+$(BUILD)/vehicle/deco_bull_front.png: vehicle/deco_bull.scad
+	@mkdir -p $(@D)
+	$(OPENSCAD) -d $@.d --render --camera=0,0,0,0,0,180,0 --projection=o $(VIEW_OPTS) -o $@ $<

@@ -24,9 +24,19 @@ gill_w = 0.6;
 // Dorsal fin in the y-z plane, rear edge on the back face so it rests on the bed.
 fin = [[0, 7], [9, 7], [0, top_z]];
 fin_t = 1.8;
+// The head is stretched from its bottom and back: wider by widen on each side, taller by taller,
+// and longer in the same ratio as taller, so it stays slim. The fin moves up and gets longer.
+// The mount stays as it is.
+head_w = 15;
+head_h = 12;
+widen = 2;
+taller = 3;
+head_scale = [(head_w + 2 * widen) / head_w, (head_h + taller) / head_h, (head_h + taller) / head_h];
+// Decoration length limit (user).
+max_len = 25;
 
 module body() hull($fn = 48) {
-    translate([-7.5, 0, bottom_z]) cube([15, 1, 12]);
+    translate([-head_w / 2, 0, bottom_z]) cube([head_w, 1, head_h]);
     translate([0, 8, 2.5]) scale([7, 3, 5.5]) sphere(1);
     translate([0, 15, 3.5]) scale([3, 3, 2.2]) sphere(1);
     translate([0, 12.5, -2.3]) scale([4.5, 2, 1.2]) sphere(1);
@@ -49,23 +59,32 @@ module mouth() difference() {
     teeth();
 }
 
-module gills() for (sx = [-1, 1], y = gill_y)
-    translate([sx * 7.8 - gill_w / 2 - sx * 1.2, y - gill_w / 2, -1]) cube([gill_w + 1.2, gill_w, 6]);
+// Slits from gill_x outwards, mirrored for the left side.
+gill_x = 6.3;
+
+module gills() for (sx = [-1, 1], y = gill_y) mirror([sx < 0 ? 1 : 0, 0, 0])
+    translate([gill_x, y - gill_w / 2, -1]) cube([4, gill_w, 6]);
+
+module stretched() translate([0, 0, bottom_z]) scale(head_scale) translate([0, 0, -bottom_z]) children();
 
 module deco_shark() {
     difference() {
         intersection() {
             union() {
-                body();
-                fin();
+                stretched() body();
+                translate([0, 0, taller]) scale([1, head_scale.y, 1]) fin();
             }
-            translate([-20, 0, bottom_z]) cube([40, front_y, 30]);
+            translate([-20, 0, bottom_z]) cube([40, front_y * head_scale.y, 30]);
         }
-        mouth();
-        for (sx = [-1, 1]) translate([sx * eye[0], eye[1], eye[2]]) sphere(eye_r);
-        gills();
+        stretched() {
+            mouth();
+            for (sx = [-1, 1]) translate([sx * eye[0], eye[1], eye[2]]) sphere(eye_r);
+            gills();
+        }
         deco_mount_cut();
     }
 }
+
+assert(front_y * head_scale.y <= max_len, "shark longer than the decoration limit");
 
 rotate([90, 0, 0]) deco_shark();

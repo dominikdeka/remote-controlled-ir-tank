@@ -1,1 +1,7 @@
 build/
+# Source models whose licence does not allow sharing (tiger) or is unknown (eagle).
+vehicle/deco_tiger_src.stl
+vehicle/deco_eagle_src.stl
+# Mascot picture of unknown licence and its trace (make mascots).
+lib/mascot_tiger_src.png
+lib/mascot_tiger_trace.scad

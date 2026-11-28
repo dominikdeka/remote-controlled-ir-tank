@@ -28,7 +28,7 @@ wheel_w = 26;
 caster_h = 35;
 caster_wheel_d = 25;
 caster_hole_d = 5;
-caster_hole_spacing = [28, 23];
+caster_hole_spacing = [29, 24];
 caster_plate = [40, 34];
 caster_plate_t = 2;
 
@@ -84,19 +84,21 @@ switch_travel = 2.0;
 cell_d = 18.5;
 cell_len = 65.2;
 
-joystick_cap_top = 32;
-joystick_cap_d = 25;
+joystick_cap_top = 36.4;
+joystick_cap_d = 20;
+joystick_cap_h = 4;
+joystick_guard_d = 25;
 
-// Height above the PCB top per Eagle package, for previews and clearance.
+// Height above the PCB top per footprint, for previews and clearance.
 pcb_part_heights = [
     ["KEYSTONE_1049_DUAL_18650_HOLDER", 20],
-    ["SINGLE_18650_HOLDER", 20],
+    ["SINGLE_18650_HOLDER", 21.4],
     ["NRF24L01+", 13],
     ["NANO", 11],
     ["BA56-12EWA", 8],
     ["DIL14", 7],
     ["DIL16", 7],
-    ["F/CM12P", 9.5],
+    ["F_CM12P", 9.5],
     ["JOYSTICK-2AXIS-BUTTON", 17],
     ["DC-DC-STEP-UP-5V", 7],
     ["TL3XPO", 3.5],

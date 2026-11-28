@@ -8,11 +8,9 @@ use <gun_block.scad>
 use <base_plate.scad>
 use <pcb_standoff.scad>
 
-preview_barrel_len = 60;
-
 ground_z = -base_plate_t - plate_underside_h;
 axle_z = ground_z + wheel_d / 2;
-muzzle_y = block_y + preview_barrel_len;
+muzzle_y = block_y + barrel_len();
 
 echo(block_y = block_y, caster_y = caster_y, muzzle_y = muzzle_y);
 
@@ -21,7 +19,7 @@ color("tan", 0.8) base_plate();
 for (h = pcb_vehicle_holes) color("white") translate([h[1], h[2], 0]) pcb_standoff();
 for (p = pcb_rest_points) color("white") translate([p.x, p.y, 0]) pcb_rest();
 translate([0, 0, pcb_standoff_h])
-    pcb_ghost(pcb_vehicle_outline, pcb_vehicle_holes, pcb_vehicle_parts, ["IR", "TSOP1", "TSOP2"]);
+    pcb_ghost(pcb_vehicle_outline, pcb_vehicle_holes, pcb_vehicle_parts, ["IR0", "TSOP1", "TSOP2"]);
 
 for (side = [0, 1]) {
     x_face = side == 0 ? plate_x0 : plate_x0 + plate_size.x;
@@ -34,8 +32,9 @@ translate([centre_x, caster_y, -base_plate_t - caster_spacer_h]) caster_ghost();
 
 translate([centre_x, block_y, 0]) {
     color("sienna", 0.6) gun_block();
-    color("silver") translate([0, preview_barrel_len, gun_block_barrel_z()])
-        rotate([90, 0, 0]) barrel(len = preview_barrel_len);
+    color("orange") tsop_gate();
+    color("silver") translate([0, barrel_len(), gun_block_barrel_z()])
+        rotate([90, 0, 0]) barrel();
     translate(gun_block_tsop_seat()) tsop_pair_ghost(tsop1730);
 }
 
