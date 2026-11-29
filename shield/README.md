@@ -70,7 +70,7 @@ Vehicle parts, all in print orientation, no supports:
 | `controller/joystick_sleeve` | Standing. The joystick module sits on a pin header 10 mm above the PCB; M3 x 20 from the module top through the sleeve and the PCB, nut in the case floor |
 | `vehicle/gun_block` | On the wall rear face, no brim. `barrel_fit_cl` is set from `test/barrel_fit`. Fitting: put the two wall hooks and the front T hook through their plate slots with the block 4 mm forward, slide it back, screw it down |
 | `vehicle/barrel` | Muzzle down, with a brim |
-| `vehicle/tsop_gate` | Upright, no brim. Print `test/tsop_gate` first |
+| `vehicle/tsop_gate` | Upright, no brim |
 
 Controller case (`controller/case`): on the button block front face, no supports. Standoffs and rests are part of the case. Button holes are 24.2 with clip recesses, 2 mm behind the clips (from `test/button_hole`). Inside the block the floor edge bridges about 35 mm on each side of the middle strip. The front face edges end in a small 45 deg flat on the bed. Bend the button contacts before fitting: the block is 24 deep. The block top has an engraved mascot, head to the front (`pair_mascot` in `lib/controller_layout.scad`: `bull`, `eagle` or `shark`; one case without editing: `openscad -D 'pair_mascot="shark"' -o case_shark.stl controller/case.scad`). The floor side edges have 2.3 wide, 2 deep steps for the cover side walls.
 

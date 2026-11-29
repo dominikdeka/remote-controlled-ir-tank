@@ -82,7 +82,7 @@ min_lens_above_top = 3.5;
 gate_tab = [3, 3];
 // Block material behind the tabs.
 gate_tab_y = 2;
-// Start values from test/deco_hook; the gate prints upright, so test/tsop_gate picks the winner.
+// From test/deco_hook; confirmed on the printed gun block and gate.
 gate_tab_gap_y = deco_tab_gap_y;
 gate_tab_cl_x = deco_tab_cl_x;
 // V groove across the gate rear face, for a fingernail or a screwdriver tip.
