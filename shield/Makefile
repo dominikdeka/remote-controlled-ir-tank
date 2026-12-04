@@ -20,7 +20,7 @@ VEHICLE_VIEWS := $(foreach v,side front top,$(BUILD)/vehicle/assembly_preview_$(
 # Gun block from the flange side (floor hooks) and straight from the front (decoration hooks).
 GUN_BLOCK_VIEWS := $(BUILD)/vehicle/gun_block_hooks.png $(BUILD)/vehicle/gun_block_front.png $(BUILD)/vehicle/gun_block_rear.png
 
-.PHONY: all stl png pcb mascots heads clean
+.PHONY: all stl png pcb heads clean
 
 all: stl png
 
@@ -58,10 +58,6 @@ $(BUILD)/vehicle/gun_block_rear.png: vehicle/gun_block.scad
 pcb:
 	$(PYTHON) tools/kicad2scad.py ../kicad/ir_remote_controlled_veh/ir_remote_controlled_veh.kicad_pcb pcb_vehicle lib/pcb_vehicle.scad
 	$(PYTHON) tools/kicad2scad.py ../kicad/remote_controller/remote_controller.kicad_pcb pcb_controller lib/pcb_controller.scad
-
-# Traced mascots; the picture and the trace are gitignored (licence unknown).
-mascots:
-	$(PYTHON) tools/trace_mascot.py lib/mascot_tiger_src.png lib/mascot_tiger_trace.scad tiger
 
 # Tiger decoration head, cut from the TRELLIS bust (glTF frame: +Y up, face +Z): 20.2 wide, 23.6
 # long, top 17.5. Not part of `all`: the head STL is in the repo.

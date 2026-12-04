@@ -59,6 +59,7 @@ Print the coupons first, in this order, and tune `clearance` in `lib/common.scad
 | `test/button_hole` | 24.2 mm button hole with clip recesses, panel behind the clips 1.0 / 1.5 / 2.0 thick (label); done: `btn_clip_panel_t` 2. Turn the button so its clips sit in the recesses |
 | `test/barrel_set` | Barrels 50 / 60 / 70 mm, same bore and wall, for hit precision at distance. One cap each. Straight bore, the barrel before the funnel |
 | `test/barrel_fit` | Barrel fit in the gun block bore, clearance 0.1 / 0.2 / 0.3 (notches = tenths); done: `barrel_fit_cl` 0.2 |
+| `test/mascot_mark` | The pair mascot engraved on an upright plate, as on the controller block top (`name` at the top). Check the eye whites of the tiger |
 | `test/tsop_gate` | TSOP seat section of the gun block and three gates, tab gap 0.1 / 0.2 / 0.3 (notches = tenths). Gate in: flush, no play; gate out: the receiver pair and wires lift out |
 
 Barrels print muzzle down. Use a brim for all three.

@@ -1,6 +1,3 @@
 build/
 # Source model of unknown licence (eagle).
 vehicle/deco_eagle_src.stl
-# Mascot picture of unknown licence and its trace (make mascots).
-lib/mascot_tiger_src.png
-lib/mascot_tiger_trace.scad

@@ -5,10 +5,6 @@
 
 mark_line_w = 0.8;
 
-// Tiger: traced from the user's picture (make mascots). Both files are gitignored: the picture's
-// licence is unknown.
-include <mascot_tiger_trace.scad>
-
 function bezier(p, t) = pow(1 - t, 3) * p[0] + 3 * pow(1 - t, 2) * t * p[1] + 3 * (1 - t) * t * t * p[2] + pow(t, 3) * p[3];
 function bezier_pts(p, n = 12) = [for (i = [0 : n - 1]) bezier(p, i / n)];
 
@@ -159,17 +155,87 @@ module shark_drawing() {
     for (g = shark_gills) mascot_chain(g);
 }
 
+// Tiger head, front view, after the user's AI-generated emblem: head outline with pointed
+// ears, inner ear lines, forehead and cheek stripes, angry brows and eyes, nose, whisker pads and a
+// roaring mouth with fangs and tongue. Right half, mirrored. Stripes taper to their tips.
+tiger_path = [
+    [[0, 10.35], [2, 10.4], [4, 9.7], [5.4, 8.95]],
+    [[5.4, 8.95], [7, 9.8], [8.4, 10.4], [9.5, 10.35]],
+    [[9.5, 10.35], [10.2, 10.3], [10.4, 9.3], [10.3, 8.3]],
+    [[10.3, 8.3], [10.2, 7], [9.6, 5.6], [9, 4.7]],
+    [[9, 4.7], [9.8, 3.4], [10.3, 1.5], [10.3, 0]],
+    [[10.3, 0], [10.3, -2.5], [9.2, -4.2], [7.6, -5.3]],
+    [[7.6, -5.3], [6.4, -6], [5, -6.1], [4.4, -6.6]],
+    [[4.4, -6.6], [3.7, -7.4], [3, -10.3], [0, -10.35]],
+];
+// [x, y, r] chains.
+tiger_ear = [[8.9, 9.2, 0.25], [6.8, 7.3, 0.4], [9, 4.9, 0.4]];
+tiger_stripes = [
+    [[0, 9.6, 0.45], [0, 5.8, 0.2]],
+    [[2.6, 9.4, 0.5], [1.7, 6.6, 0.2]],
+    [[7.4, 4, 0.2], [8.1, 1.5, 0.45], [8.6, -0.4, 0.5]],
+    [[5.5, 1.5, 0.2], [7.8, 1.9, 0.45]],
+    [[5.8, -0.1, 0.2], [9.6, -0.6, 0.5]],
+    [[5.7, -1.9, 0.2], [8.4, -3.3, 0.55]],
+];
+tiger_brow = [[1.2, 3.1, 0.35], [3, 3.9, 0.45], [4.6, 4.6, 0.45], [5.7, 4.45, 0.25]];
+tiger_eye_lid = [[2.1, 3.1, 0.3], [2.6, 2.2, 0.35], [3.5, 1.8, 0.35], [4.4, 2.2, 0.35], [4.95, 3.85, 0.3]];
+tiger_pupil = [3.5, 3.3, 0.42];
+// Whisker pad: Bezier centre line from beside the nose to the mouth corner.
+tiger_whisker_path = [[3.9, 0.85], [4.8, 0.1], [4.8, -1.3], [4.3, -1.95]];
+// Nose: hull of these circles and their mirror, filled; philtrum down to the upper lip.
+tiger_nose = [[1.5, 0.6, 0.5], [0, -0.9, 0.55]];
+tiger_philtrum = [[0, -0.9, 0.35], [0, -2.25, 0.35]];
+// Mouth outline, right half from the upper lip middle to the bottom middle.
+tiger_mouth_path = [
+    [[0, -2.25], [1.4, -2.45], [3, -2.15], [4.3, -1.95]],
+    [[4.3, -1.95], [4.2, -4.5], [3.6, -7.2], [2.4, -8]],
+    [[2.4, -8], [1.6, -8.45], [0.8, -8.4], [0, -8.4]],
+];
+// Fangs: [x, base y, base width, tip y].
+tiger_fangs = [[2.4, -2.2, 1, -4.3], [2.2, -7.75, 0.9, -6.2]];
+tiger_tongue = [[1, -7.4, 0.35], [1.1, -6, 0.35], [1, -5.25, 0.35], [0.7, -4.85, 0.35], [0.3, -4.9, 0.35], [0, -5.15, 0.35]];
+
+tiger_pts = [for (s = tiger_path) each bezier_pts(s)];
+tiger_mouth = concat([for (s = tiger_mouth_path) each bezier_pts(s)], [[0, -8.4]]);
+tiger_whisker_pad = [for (i = [0 : 8]) concat(bezier(tiger_whisker_path, i / 8), 0.25 + 0.15 * min(1, i / 3))];
+tiger_x = max([for (p = tiger_pts) p.x]);
+tiger_y = [min([for (p = tiger_pts) p.y]), max([for (p = tiger_pts) p.y])];
+
+module tiger_head_shape() offset(r = 0.3) offset(delta = -0.3)
+    polygon(concat(tiger_pts, [for (i = [len(tiger_pts) - 1 : -1 : 1]) [-tiger_pts[i].x, tiger_pts[i].y]]));
+
+module tiger_mouth_shape()
+    polygon(concat(tiger_mouth, [for (i = [len(tiger_mouth) - 2 : -1 : 1]) [-tiger_mouth[i].x, tiger_mouth[i].y]]));
+
+module tiger_drawing() {
+    mascot_outline() tiger_head_shape();
+    mascot_outline() tiger_mouth_shape();
+    hull() bull_mirrored() for (c = tiger_nose) translate([c.x, c.y]) circle(c.z);
+    mascot_chain(tiger_philtrum);
+    bull_mirrored() {
+        mascot_chain(tiger_ear);
+        for (s = tiger_stripes) mascot_chain(s);
+        mascot_chain(tiger_brow);
+        mascot_chain(tiger_eye_lid);
+        translate([tiger_pupil.x, tiger_pupil.y]) circle(tiger_pupil.z);
+        mascot_chain(tiger_whisker_pad);
+        mascot_chain(tiger_tongue);
+        for (f = tiger_fangs) polygon([[f.x - f[2] / 2, f.y], [f.x + f[2] / 2, f.y], [f.x, f[3]]]);
+    }
+}
+
 function mascot_size(name) =
     name == "bull" ? [2 * bull_x, bull_y[1] - bull_y[0]] :
     name == "eagle" ? [eagle_x[1] - eagle_x[0], eagle_y[1] - eagle_y[0]] :
     name == "shark" ? [shark_x[1] - shark_x[0], shark_y[1] - shark_y[0]] :
-    name == "tiger" ? assert(!is_undef(tiger_trace_size), "no lib/mascot_tiger_trace.scad: make mascots") tiger_trace_size :
+    name == "tiger" ? [2 * tiger_x, tiger_y[1] - tiger_y[0]] :
     assert(false, str("unknown mascot ", name));
 
 module mascot_mark(name) {
     if (name == "bull") translate([0, -(bull_y[0] + bull_y[1]) / 2]) bull_drawing();
     else if (name == "shark") translate([-(shark_x[0] + shark_x[1]) / 2, -(shark_y[0] + shark_y[1]) / 2]) shark_drawing();
     else if (name == "eagle") translate([-(eagle_x[0] + eagle_x[1]) / 2, -(eagle_y[0] + eagle_y[1]) / 2]) eagle_drawing();
-    else if (name == "tiger") translate(-tiger_trace_centre) polygon(tiger_trace_points, tiger_trace_paths);
+    else if (name == "tiger") translate([0, -(tiger_y[0] + tiger_y[1]) / 2]) tiger_drawing();
     else assert(false, str("unknown mascot ", name));
 }
