@@ -155,73 +155,82 @@ module shark_drawing() {
     for (g = shark_gills) mascot_chain(g);
 }
 
-// Tiger head, front view, after the user's AI-generated emblem: head outline with pointed
-// ears, inner ear lines, forehead and cheek stripes, angry brows and eyes, nose, whisker pads and a
-// roaring mouth with fangs and tongue. Right half, mirrored. Stripes taper to their tips.
-tiger_path = [
-    [[0, 10.35], [2, 10.4], [4, 9.7], [5.4, 8.95]],
-    [[5.4, 8.95], [7, 9.8], [8.4, 10.4], [9.5, 10.35]],
-    [[9.5, 10.35], [10.2, 10.3], [10.4, 9.3], [10.3, 8.3]],
-    [[10.3, 8.3], [10.2, 7], [9.6, 5.6], [9, 4.7]],
-    [[9, 4.7], [9.8, 3.4], [10.3, 1.5], [10.3, 0]],
-    [[10.3, 0], [10.3, -2.5], [9.2, -4.2], [7.6, -5.3]],
-    [[7.6, -5.3], [6.4, -6], [5, -6.1], [4.4, -6.6]],
-    [[4.4, -6.6], [3.7, -7.4], [3, -10.3], [0, -10.35]],
-];
+// Tiger head, front view, after the user's second AI-generated emblem: head outline with pointed
+// ears and fur tufts at the cheeks and the jaw, filled inner ears, forehead and cheek stripes, angry
+// brows with flicks at the inner eye corners, eyes with pupils, nose, whisker pads with three dots
+// and a roaring mouth with fangs and teeth. Right half, mirrored. Against the emblem: the pupil is
+// a little smaller and the lower lid a little lower, three corner flicks instead of four, no stub on
+// the inner ear tip, so the white gaps stay 0.5 or more.
 // [x, y, r] chains.
-tiger_ear = [[8.9, 9.2, 0.25], [6.8, 7.3, 0.4], [9, 4.9, 0.4]];
+tiger_outline = [
+    [0, 9.5, 0.38], [1, 9.46, 0.38], [2, 9.31, 0.38], [3, 9.04, 0.38], [4, 8.66, 0.38], [4.83, 8.25, 0.38],
+    [5.5, 8.73, 0.36], [6.5, 9.28, 0.36], [7.5, 9.65, 0.36], [8.5, 9.86, 0.36], [9.3, 9.92, 0.36],
+    [9.6, 8.9, 0.36], [9.66, 8, 0.36], [9.55, 7, 0.36], [9.26, 6, 0.36], [8.73, 5, 0.36], [8.35, 4.5, 0.36],
+    [8.57, 4, 0.36], [9.13, 3, 0.36], [9.54, 2, 0.36], [9.82, 1, 0.36], [9.95, 0, 0.31], [10.02, -0.8, 0.29], [10.1, -1.32, 0.25],
+];
+tiger_jaw = [[8.97, -0.05, 0.25], [9.25, -0.65, 0.28], [9.18, -1.5, 0.28], [9.1, -2, 0.3], [8.98, -2.5, 0.3], [8.82, -3, 0.3],
+    [8.6, -3.5, 0.32], [8.36, -4, 0.32], [8.1, -4.5, 0.3], [7.9, -4.92, 0.25]];
+tiger_chin = [[7.95, -4.35, 0.3], [7.5, -4.2, 0.37], [6.95, -3.72, 0.3], [6.5, -3.98, 0.37], [6, -4.33, 0.37], [5.5, -4.68, 0.37],
+    [5, -5.05, 0.37], [4.5, -5.45, 0.37], [4.2, -5.85, 0.37], [4.05, -6.5, 0.32], [3.92, -7, 0.3], [3.83, -7.5, 0.3],
+    [3.62, -8, 0.32], [3.34, -8.5, 0.34], [3, -8.83, 0.34], [2.5, -9.2, 0.32], [2, -9.48, 0.31], [1.5, -9.65, 0.3],
+    [1, -9.78, 0.3], [0.5, -9.88, 0.29], [0, -9.93, 0.29]];
+tiger_chin_spike = [[4.43, -4.3, 0.25], [4.31, -4.6, 0.28], [4.16, -5.1, 0.3], [4.12, -5.6, 0.33]];
+tiger_cheek = [[6.85, 4.3, 0.25], [7.06, 4, 0.28], [7.28, 3.5, 0.31], [7.45, 3, 0.3], [7.62, 2.5, 0.33], [7.78, 2, 0.34],
+    [7.91, 1.5, 0.35], [7.97, 1, 0.37], [8, 0, 0.36], [7.97, -1, 0.33], [7.85, -1.6, 0.3], [7.76, -2.1, 0.25], [7.75, -2.35, 0.25]];
+// Filled; tiger_stripe_mid, tiger_nose and tiger_mouth are mirrored into one polygon each.
+tiger_ear = [[6.13, 6.8], [6.6, 7.45], [7, 7.94], [7.5, 8.32], [8, 8.65], [8.5, 8.83], [8.62, 8.82], [8.58, 8.5],
+    [8.54, 7.77], [8.42, 7.1], [8.15, 6.43], [7.82, 5.62], [8.29, 4.91], [8.3, 4.5], [7.95, 4.55], [7.52, 5], [7.2, 5.5], [6.84, 6], [6.44, 6.5]];
+tiger_stripe_mid = [[0, 5.2], [0.13, 5.5], [0.27, 6], [0.4, 6.5], [0.54, 7], [0.65, 7.5], [0.75, 8], [0.86, 8.5], [0.94, 9], [1, 9.4], [0, 9.4]];
 tiger_stripes = [
-    [[0, 9.6, 0.45], [0, 5.8, 0.2]],
-    [[2.6, 9.4, 0.5], [1.7, 6.6, 0.2]],
-    [[7.4, 4, 0.2], [8.1, 1.5, 0.45], [8.6, -0.4, 0.5]],
-    [[5.5, 1.5, 0.2], [7.8, 1.9, 0.45]],
-    [[5.8, -0.1, 0.2], [9.6, -0.6, 0.5]],
-    [[5.7, -1.9, 0.2], [8.4, -3.3, 0.55]],
+    [[1.6, 5.83], [1.67, 6.5], [1.75, 7], [1.83, 7.5], [1.94, 8], [2.1, 8.5], [2.2, 9.2], [3.6, 8.9], [3.56, 8.5], [3.15, 8], [2.75, 7.5], [2.4, 7], [2.05, 6.5], [1.72, 6]],
+    [[5.45, 1.62], [6, 1.69], [6.5, 1.8], [7, 1.96], [7.45, 2.08], [7.7, 2.2], [7.6, 3], [7.2, 3.3], [7, 3.07], [6.5, 2.56], [6, 2.1]],
+    [[5.45, 0.47], [6, 0.61], [6.5, 0.75], [7, 0.88], [7.57, 1.02], [7.8, 1], [7.8, 0], [7.5, -0.03], [7, 0.1], [6.5, 0.21], [6, 0.32]],
+    [[5.79, -0.77], [6, -0.76], [6.5, -0.81], [7, -0.95], [7.54, -1.11], [7.8, -1.2], [7.75, -2.3], [7.5, -2.3], [7, -1.76], [6.5, -1.3], [6, -0.89]],
 ];
-tiger_brow = [[1.2, 3.1, 0.35], [3, 3.9, 0.45], [4.6, 4.6, 0.45], [5.7, 4.45, 0.25]];
-tiger_eye_lid = [[2.1, 3.1, 0.3], [2.6, 2.2, 0.35], [3.5, 1.8, 0.35], [4.4, 2.2, 0.35], [4.95, 3.85, 0.3]];
-tiger_pupil = [3.5, 3.3, 0.42];
-// Whisker pad: Bezier centre line from beside the nose to the mouth corner.
-tiger_whisker_path = [[3.9, 0.85], [4.8, 0.1], [4.8, -1.3], [4.3, -1.95]];
-// Nose: hull of these circles and their mirror, filled; philtrum down to the upper lip.
-tiger_nose = [[1.5, 0.6, 0.5], [0, -0.9, 0.55]];
-tiger_philtrum = [[0, -0.9, 0.35], [0, -2.25, 0.35]];
-// Mouth outline, right half from the upper lip middle to the bottom middle.
-tiger_mouth_path = [
-    [[0, -2.25], [1.4, -2.45], [3, -2.15], [4.3, -1.95]],
-    [[4.3, -1.95], [4.2, -4.5], [3.6, -7.2], [2.4, -8]],
-    [[2.4, -8], [1.6, -8.45], [0.8, -8.4], [0, -8.4]],
+tiger_brow = [[1.3, 3.25, 0.35], [2, 3.35, 0.4], [2.5, 3.55, 0.42], [3, 3.92, 0.42], [3.5, 4.35, 0.43], [4, 4.6, 0.43], [4.5, 4.72, 0.4],
+    [5, 4.73, 0.3], [5.45, 4.55, 0.25], [5.65, 4.35, 0.25]];
+tiger_lid = [[1.6, 2.75, 0.35], [2.3, 2.55, 0.3], [2.75, 2.42, 0.27], [3.25, 2.34, 0.27], [3.75, 2.44, 0.27], [4.1, 2.65, 0.28],
+    [4.4, 3.05, 0.28], [4.6, 3.5, 0.28], [4.65, 4, 0.28], [4.6, 4.45, 0.3]];
+tiger_pupil = [3.3, 3.6, 0.48];
+tiger_flicks = [
+    [[1.4, 3.3, 0.35], [1.03, 3.8, 0.27], [1.08, 4.1, 0.25], [1.2, 4.25, 0.25]],
+    [[1.4, 3.1, 0.35], [0.9, 3, 0.27], [0.7, 2.9, 0.25]],
+    [[1.7, 2.7, 0.33], [1.5, 2.2, 0.27], [1.4, 2.0, 0.25]],
 ];
-// Fangs: [x, base y, base width, tip y].
-tiger_fangs = [[2.4, -2.2, 1, -4.3], [2.2, -7.75, 0.9, -6.2]];
-tiger_tongue = [[1, -7.4, 0.35], [1.1, -6, 0.35], [1, -5.25, 0.35], [0.7, -4.85, 0.35], [0.3, -4.9, 0.35], [0, -5.15, 0.35]];
+tiger_nose = [[0, 0.48], [0.5, 0.53], [1, 0.7], [1.4, 0.73], [1.75, 0.64], [1.95, 0.6], [2.25, 0.75], [2.32, 0.45], [2.26, 0], [2.1, -0.25],
+    [1.85, -0.5], [1.62, -0.62], [1.45, -0.52], [1.3, -0.42], [1.19, -0.5], [0.97, -1], [0.75, -1.3], [0.49, -1.5], [0.32, -2], [0.3, -2.4], [0, -2.4]];
+tiger_nose_hook = [[2.15, 0.5, 0.3], [2.08, 0.95, 0.25], [2.05, 1.05, 0.25]];
+tiger_pad = [[3.25, 1.3, 0.25], [3.75, 1.06, 0.27], [4.25, 0.66, 0.28], [4.6, 0.25, 0.28], [4.85, -0.25, 0.28], [5, -1, 0.28],
+    [4.9, -1.5, 0.28], [4.68, -2, 0.3], [4.35, -2.45, 0.33]];
+tiger_dots = [[3.77, -0.44, 0.31], [2.6, -1, 0.3], [3.6, -1.55, 0.31]];
+tiger_mouth = [[0, -2.1], [0.5, -2.19], [1, -2.35], [1.5, -2.51], [2, -2.59], [2.5, -2.67], [3, -2.65], [3.5, -2.54], [4, -2.3], [4.35, -2.1],
+    [4.64, -2.5], [4.18, -3], [3.88, -3.5], [3.66, -4], [3.5, -4.5], [3.37, -5], [3.29, -5.5], [3.18, -6], [3.1, -6.5], [2.99, -7],
+    [2.78, -7.5], [2.4, -7.95], [2, -8.09], [1.5, -8.09], [1, -8.01], [0.5, -7.93], [0, -7.9]];
+// White teeth cut out of the mouth.
+tiger_teeth = [
+    [[0, -2.62], [0.5, -2.81], [1, -2.97], [1.5, -3.08], [1.62, -3.15], [1.5, -3.45], [1.29, -3.87], [1.15, -3.55], [1, -3.51], [0.5, -3.56], [0, -3.54]],
+    [[2.1, -3.15], [2.98, -3.2], [2.96, -3.5], [2.88, -4], [2.67, -4.5], [2.29, -5.05], [2.24, -4.5], [2.18, -4], [2.12, -3.5]],
+    [[1.86, -5.75], [2.05, -6], [2.21, -6.5], [2.24, -7], [2.12, -7.35], [1.9, -7.52], [1.62, -7.53], [1.5, -7.35], [1.5, -7], [1.6, -6.5], [1.75, -6.1]],
+    [[0, -6.82], [0.5, -6.8], [0.8, -6.72], [0.9, -6.8], [0.98, -6.9], [0.98, -7.4], [0.5, -7.36], [0, -7.36]],
+];
+tiger_x = max([for (p = tiger_outline) p.x + p.z]);
+tiger_y = [min([for (p = tiger_chin) p.y - p.z]), max([for (p = tiger_outline) p.y + p.z])];
 
-tiger_pts = [for (s = tiger_path) each bezier_pts(s)];
-tiger_mouth = concat([for (s = tiger_mouth_path) each bezier_pts(s)], [[0, -8.4]]);
-tiger_whisker_pad = [for (i = [0 : 8]) concat(bezier(tiger_whisker_path, i / 8), 0.25 + 0.15 * min(1, i / 3))];
-tiger_x = max([for (p = tiger_pts) p.x]);
-tiger_y = [min([for (p = tiger_pts) p.y]), max([for (p = tiger_pts) p.y])];
-
-module tiger_head_shape() offset(r = 0.3) offset(delta = -0.3)
-    polygon(concat(tiger_pts, [for (i = [len(tiger_pts) - 1 : -1 : 1]) [-tiger_pts[i].x, tiger_pts[i].y]]));
-
-module tiger_mouth_shape()
-    polygon(concat(tiger_mouth, [for (i = [len(tiger_mouth) - 2 : -1 : 1]) [-tiger_mouth[i].x, tiger_mouth[i].y]]));
+function tiger_both_halves(p) = concat(p, [for (i = [len(p) - 1 : -1 : 0]) if (p[i].x > 0) [-p[i].x, p[i].y]]);
 
 module tiger_drawing() {
-    mascot_outline() tiger_head_shape();
-    mascot_outline() tiger_mouth_shape();
-    hull() bull_mirrored() for (c = tiger_nose) translate([c.x, c.y]) circle(c.z);
-    mascot_chain(tiger_philtrum);
+    polygon(tiger_both_halves(tiger_stripe_mid));
+    polygon(tiger_both_halves(tiger_nose));
+    difference() {
+        polygon(tiger_both_halves(tiger_mouth));
+        bull_mirrored() for (t = tiger_teeth) polygon(t);
+    }
     bull_mirrored() {
-        mascot_chain(tiger_ear);
-        for (s = tiger_stripes) mascot_chain(s);
-        mascot_chain(tiger_brow);
-        mascot_chain(tiger_eye_lid);
+        for (c = concat([tiger_outline, tiger_jaw, tiger_chin, tiger_chin_spike, tiger_cheek, tiger_brow, tiger_lid, tiger_nose_hook, tiger_pad],
+            tiger_flicks)) mascot_chain(c);
+        for (p = concat([tiger_ear], tiger_stripes)) polygon(p);
         translate([tiger_pupil.x, tiger_pupil.y]) circle(tiger_pupil.z);
-        mascot_chain(tiger_whisker_pad);
-        mascot_chain(tiger_tongue);
-        for (f = tiger_fangs) polygon([[f.x - f[2] / 2, f.y], [f.x + f[2] / 2, f.y], [f.x, f[3]]]);
+        for (c = tiger_dots) translate([c.x, c.y]) circle(c.z);
     }
 }
 

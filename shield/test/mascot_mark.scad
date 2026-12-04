@@ -1,7 +1,7 @@
 // Mascot engraving on a small upright plate, printed like the controller block top (the case
 // prints on the block front face, so the engraved face is vertical, head down). Check that the
-// thinnest parts (tiger: the eye whites, about 0.5, and the tapered stripe tips) come out before
-// printing the case.
+// thinnest parts (tiger: the eye whites and the gaps around the whisker dots, about 0.5, the white
+// fang tips and the tapered stripe tips) come out before printing the case.
 
 include <../lib/common.scad>
 use <../lib/controller_mascots.scad>
