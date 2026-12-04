@@ -1,7 +1,10 @@
-// Rhino head decoration, hangs on a gun block deco_hook. Printed back face (the neck cut) down.
-// deco_rhino_head.stl is the head of the user's Rhino.stl (not in the repo), only cut at the neck,
-// turned and scaled by tools/cut_head.scad (command there). Mount and neck: lib/deco_head.scad.
-// Unlike the CSG heads it has small overhangs (ears, horn tip).
+// Rhino head decoration, hangs on a gun block deco_hook. Printed back face (the cut through the
+// neck) down. Symmetric and looking straight ahead, so one print fits either side.
+// deco_rhino_head.stl is made by `make heads` (tools/cut_head.scad) from deco_rhino_trellis.stl,
+// a bust that TRELLIS v1 (Hugging Face Space trellis-community/TRELLIS, MIT) generated from the
+// user's AI picture lib/rhino_clay.jpg (one stray triangle removed, so the mesh is closed). Only
+// turned (its +Y up to +Z), cut behind the ears and scaled. Mount and neck: lib/deco_head.scad.
+// Overhangs at the backs of the ears and at the horn tip, which prints sideways, 0.4-0.8 thick.
 
 use <../lib/deco_head.scad>
 

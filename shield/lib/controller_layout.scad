@@ -86,8 +86,8 @@ joystick_part = pcb_part(pcb_controller_parts, "U$1");
 // (kicad2scad exports board holes only); they go through the PCB.
 joystick_holes = [for (s = [-1, 1]) [joystick_part[3] - s * 10.16, joystick_part[4] + 13.97]];
 // Pair: the number on the cover sides (set the same veh_no in both sketches) and the mascot
-// on the block top (lib/controller_mascots.scad: "bull", "eagle", "shark", "tiger").
-// Pairs (user): 0 bull, 1 eagle, 3 tiger, 4 shark.
+// on the block top (lib/controller_mascots.scad: "bull", "eagle", "shark", "tiger", "rhino").
+// Pairs (user): 0 bull, 1 eagle, 2 tiger, 3 rhino, 4 shark.
 pair_no = "4";
 pair_mascot = "shark";
 function knuckle_x0(c) = c - knuckle_w / 2;

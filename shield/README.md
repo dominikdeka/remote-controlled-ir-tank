@@ -36,7 +36,7 @@ make            # STL + PNG into build/
 make stl
 make png        # also build/vehicle/assembly_preview_{side,front,top}.png
 make pcb        # after changing a .kicad_pcb file
-make heads      # tiger decoration head from vehicle/deco_tiger_trellis.stl
+make heads      # tiger and rhino decoration heads from vehicle/deco_*_trellis.stl
 make clean
 ```
 
@@ -76,7 +76,7 @@ Vehicle parts, all in print orientation, no supports:
 | `vehicle/barrel` | Muzzle down, with a brim |
 | `vehicle/tsop_gate` | Upright, no brim |
 
-Controller case (`controller/case`): on the button block front face, no supports. Standoffs and rests are part of the case. Button holes are 24.2 with clip recesses, 2 mm behind the clips (from `test/button_hole`). Inside the block the floor edge bridges about 35 mm on each side of the middle strip. The front face edges end in a small 45 deg flat on the bed. Bend the button contacts before fitting: the block is 24 deep. The block top has an engraved mascot, head to the front (`pair_mascot` in `lib/controller_layout.scad`: `bull`, `eagle` or `shark`; one case without editing: `openscad -D 'pair_mascot="shark"' -o case_shark.stl controller/case.scad`). The floor side edges have 2.3 wide, 2 deep steps for the cover side walls.
+Controller case (`controller/case`): on the button block front face, no supports. Standoffs and rests are part of the case. Button holes are 24.2 with clip recesses, 2 mm behind the clips (from `test/button_hole`). Inside the block the floor edge bridges about 35 mm on each side of the middle strip. The front face edges end in a small 45 deg flat on the bed. Bend the button contacts before fitting: the block is 24 deep. The block top has an engraved mascot, head to the front (`pair_mascot` in `lib/controller_layout.scad`: `bull`, `eagle`, `shark`, `tiger` or `rhino`; one case without editing: `openscad -D 'pair_mascot="shark"' -o case_shark.stl controller/case.scad`). The floor side edges have 2.3 wide, 2 deep steps for the cover side walls.
 
 Controller cover (`controller/cover`): top face down, no supports; the hinge pin stubs print sideways at the top (4 mm, one-sided overhang). Print `test/hinge` first. Fitting: hold the cover open, about 7 mm to the right of its place, lower the hubs into the groove at the floor rear edge, slide it left so the pins go into the rings, close it. The joystick slot is open to the lid front edge, so the cap can stay on. Closed, the side walls reach 2 mm down into the floor steps; open it with a finger in the notch at the bottom of the right wall, near the front; a gap of up to 0.8 mm under the palm rest is on purpose: the cover rests on the front ends of its side walls, not at the hinge. Small triangles join the lid and the side walls at the front end. The side walls carry the pair number (`pair_no` in `lib/controller_layout.scad`; set the same `veh_no` in both sketches). Open, the side walls leave their steps and the cover can slide right off the pins. To stop that, glue a cap (`controller/hinge_cap`) on each pin stub tip, which sticks out 0.5 on the left of each ring: cover on, pushed left, a little gel glue in the cap pocket only (none on the stub, so it cannot run into the ring), cap pushed on from the rear. The cover then keeps 0.5 sideways play and comes off only by breaking the glue.
 
