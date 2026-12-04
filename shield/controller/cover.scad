@@ -71,7 +71,7 @@ module hinge_cut() {
 // Hub with the pin stub through the ring.
 module hinge_hub(c) {
     hinge_extrude(hub_x0(c), hub_w) hub_profile();
-    hinge_extrude(knuckle_x0(c) - 0.5, hub_x0(c) - knuckle_x0(c) + 0.5 + eps) circle(d = hinge_pin_d);
+    hinge_extrude(knuckle_x0(c) - stub_out, hub_x0(c) - knuckle_x0(c) + stub_out + eps) circle(d = hinge_pin_d);
 }
 
 // Up to close_gap, into the side wall above the raised bottom.

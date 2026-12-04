@@ -39,6 +39,9 @@ hinge_pin_d = 4;
 hinge_cl = 0.4;
 knuckle_w = 6;
 hub_w = 3;
+// The pin stub runs through the ring and stub_out past its left face, where a glued cap
+// (controller/hinge_cap.scad) keeps the open cover from sliding off.
+stub_out = 0.5;
 hinge_slide = knuckle_w + 1;
 // The cover side walls run on wall_ext_h below the floor top into a step along each floor side
 // edge, as wide as the wall: stops sideways moves, so the pin stubs stay in. The whole wall
