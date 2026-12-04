@@ -60,13 +60,15 @@ pcb:
 	$(PYTHON) tools/kicad2scad.py ../kicad/remote_controller/remote_controller.kicad_pcb pcb_controller lib/pcb_controller.scad
 
 # Decoration heads cut from TRELLIS busts (glTF frame: +Y up, face +Z), top 17.5. Tiger 20.2 wide,
-# 23.6 long; rhino 17.7 wide, 24.8 long (its height limits the scale). Not part of `all`: the
-# head STLs are in the repo.
+# 23.6 long; rhino 17.7 wide, 24.8 long (its height limits the scale); eagle 20.4 wide, 24.9 long,
+# cut flat under the feather ruff (cut_z). Not part of `all`: the head STLs are in the repo.
 heads:
 	$(OPENSCAD) -D 'src="../vehicle/deco_tiger_trellis.stl"' -D 'src_turn=[90,0,0]' -D back_y=0.3 -D centre_x=0 \
 		-D low_z=-0.308 -D head_scale=29.5 -D bottom_z=-3.5 -o vehicle/deco_tiger_head.stl tools/cut_head.scad
 	$(OPENSCAD) -D 'src="../vehicle/deco_rhino_trellis.stl"' -D 'src_turn=[90,0,0]' -D back_y=0.12 -D centre_x=0 \
 		-D low_z=-0.145 -D head_scale=40 -D bottom_z=-3.5 -o vehicle/deco_rhino_head.stl tools/cut_head.scad
+	$(OPENSCAD) -D 'src="../vehicle/deco_eagle_trellis.stl"' -D 'src_turn=[90,0,0]' -D back_y=0.22 -D centre_x=0 \
+		-D low_z=-0.147 -D cut_z=-0.178 -D head_scale=42 -D bottom_z=-3.5 -o vehicle/deco_eagle_head.stl tools/cut_head.scad
 
 clean:
 	rm -rf $(BUILD)

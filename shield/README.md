@@ -10,7 +10,7 @@ Status: the fit-test coupons, the vehicle parts (base plate, gun block, barrel, 
 |---|---|
 | `lib/` | Shared parameters, part sizes, generated PCB data |
 | `tools/kicad2scad.py` | Extracts PCB outline, holes and part positions from `../kicad/*/*.kicad_pcb` |
-| `tools/cut_head.scad` | Writes a cut, turned and scaled head of an animal model as STL (rhino, tiger); shared code in `lib/deco_head.scad` |
+| `tools/cut_head.scad` | Writes a cut, turned and scaled head of an animal model as STL (rhino, tiger, eagle); shared code in `lib/deco_head.scad` |
 | `vehicle/barrel.scad` | IR gun barrel with LED seat, rear cap and a funnel to the muzzle (the 50 mm `test/barrel_funnel` version) |
 | `lib/vehicle_layout.scad` | Vehicle layout: plate size, axle, caster and gun block positions |
 | `vehicle/base_plate.scad` | Base plate with the motor walls and the caster spacer |
@@ -36,7 +36,7 @@ make            # STL + PNG into build/
 make stl
 make png        # also build/vehicle/assembly_preview_{side,front,top}.png
 make pcb        # after changing a .kicad_pcb file
-make heads      # tiger and rhino decoration heads from vehicle/deco_*_trellis.stl
+make heads      # tiger, rhino and eagle decoration heads from vehicle/deco_*_trellis.stl
 make clean
 ```
 

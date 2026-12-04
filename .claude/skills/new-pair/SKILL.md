@@ -59,7 +59,7 @@ The user allows only cut, turn and scale: no reshaping, widening, flattening or 
 ### A4. Checks and renders
 
 - `scripts/render_views.sh deco_<animal> <scratchpad>`: front, side, 3/4, top at a fixed scale, print orientation, and the fit on the gun block hooks. Open the PNGs with `code -r`. Judge them critically: at 2 cm the head must read as the animal from the front and the side.
-- `meshtool.py overhang shield/build/vehicle/deco_<animal>.stl`: report the area besides the mount bridge (about 106) and where it is. For comparison, rhino 38, eagle 14, tiger 96 (cheek fur; it printed fine).
+- `meshtool.py overhang shield/build/vehicle/deco_<animal>.stl`: report the area besides the mount bridge (about 106) and where it is. For comparison, rhino 38, eagle 18, tiger 96 (cheek fur; it printed fine).
 - `meshtool.py sections shield/vehicle/deco_<animal>_head.stl z 14,15,16,17` (ears) and other planes through horns, fangs and tips: mean width under 0.8 prints badly with a 0.4 nozzle, under 0.4 not at all.
 - For a replacement, add an old/new sheet: same cameras, old in another colour.
 
