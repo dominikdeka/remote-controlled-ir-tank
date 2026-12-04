@@ -20,7 +20,7 @@ VEHICLE_VIEWS := $(foreach v,side front top,$(BUILD)/vehicle/assembly_preview_$(
 # Gun block from the flange side (floor hooks) and straight from the front (decoration hooks).
 GUN_BLOCK_VIEWS := $(BUILD)/vehicle/gun_block_hooks.png $(BUILD)/vehicle/gun_block_front.png $(BUILD)/vehicle/gun_block_rear.png
 
-.PHONY: all stl png pcb mascots clean
+.PHONY: all stl png pcb mascots heads clean
 
 all: stl png
 
@@ -62,6 +62,12 @@ pcb:
 # Traced mascots; the picture and the trace are gitignored (licence unknown).
 mascots:
 	$(PYTHON) tools/trace_mascot.py lib/mascot_tiger_src.png lib/mascot_tiger_trace.scad tiger
+
+# Tiger decoration head, cut from the TRELLIS bust (glTF frame: +Y up, face +Z): 20.2 wide, 23.6
+# long, top 17.5. Not part of `all`: the head STL is in the repo.
+heads:
+	$(OPENSCAD) -D 'src="../vehicle/deco_tiger_trellis.stl"' -D 'src_turn=[90,0,0]' -D back_y=0.3 -D centre_x=0 \
+		-D low_z=-0.308 -D head_scale=29.5 -D bottom_z=-3.5 -o vehicle/deco_tiger_head.stl tools/cut_head.scad
 
 clean:
 	rm -rf $(BUILD)

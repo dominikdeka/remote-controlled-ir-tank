@@ -18,9 +18,9 @@
 - `lib/pcb_vehicle.scad`, `lib/pcb_controller.scad`: **generated** by `tools/kicad2scad.py` from `../kicad/*/*.kicad_pcb`. Never edit by hand; run `make pcb`.
 - `lib/deco_head.scad`: decorations made from an animal model: `cut_head` (cut, turn, scale only) and `deco_head` (mount on the back, neck thickened to hide the mount block).
 - `vehicle/deco_rhino_head.stl`: **generated** by `tools/cut_head.scad` from a model outside the repo (command there).
-- `vehicle/deco_tiger_src.stl`: the user's tiger model, simplified in Bambu Studio; **gitignored** (its licence does not allow sharing). `vehicle/deco_tiger.scad` cuts it directly.
+- `vehicle/deco_tiger_trellis.stl`: tiger bust that TRELLIS v1 (Hugging Face Space trellis-community/TRELLIS, MIT) made from `lib/tiger_clay.jpg` (the user's AI-generated picture, free to publish). `vehicle/deco_tiger_head.stl` is **generated** from it by `make heads` (`tools/cut_head.scad`).
 - `vehicle/deco_eagle_src.stl`: the user's eagle wall plaque with 3 non-manifold edges repaired; **gitignored** (licence unknown). `vehicle/deco_eagle.scad` cuts it directly.
-- Model heads have small overhangs (ears, horn tip); the CSG heads have none.
+- Model heads have overhangs (ears, horn tip, the tiger's cheek fur); the CSG heads have none.
 - `vehicle/`, `controller/`: one part per file. `assembly_preview.scad` files are previews, not printable.
 - `test/`: small fit-test coupons, printed before any full body.
 - `docs/measurements.md`: every part size with its source and status.
@@ -74,6 +74,7 @@ Photos and estimates: `docs/photos/`, "Prototype reference" in `docs/measurement
 - Nose: the gun block on top and the caster spacer below both end at the plate front edge, so in side view they form a nose.
 - Wall: the rear part of the gun block, one piece with it, full plate width, sides sloping down (not a rectangle).
 - Decorations (bull, shark, rhino, tiger, eagle heads): one per side on the wall front face, about 20 wide and 21 high, at most 25 long (out from the wall), centred on the wall wing. The eagle is 30 long (user choice), so its neck hides the mount block. Each has a flat tab on its back that drops into a pocket on the wall (`deco_hook`, straight walls, tight fit from `test/deco_hook`), so it can be swapped. It floats above the flange and the screw head; lift it off to reach the screw.
+- Tiger decoration (user: a realistic head from an AI mesh; the CSG tiger looked blobby): the TRELLIS bust only turned (its +Y up to +Z; the mirror fit found no yaw or roll), cut through the neck so the model's own nape hides the mount (a cut nearer the head left the mount core showing as a flat-sided box), scaled 29.5. 20.2 wide, 22.3 high (top 17.5; the throat reaches -4.8 in the 45 deg step), 23.6 long. The model's stripe grooves are under 0.15 deep, too shallow to print; no stripes are engraved (user: the shape alone). Upper fangs 0.2-0.4 thick (too thin to print), cheek fur and ear tips 0.5-0.8. Overhangs besides the mount bridge: about 96 mm2, mostly the backs of the cheek fur and the ears, 8-12 above the bed (rhino 37, eagle 14). Printed without supports: looks good (user).
 - Caster spacer: as long and as wide as the gun block base, front face raked, leaning back going down, as on the prototype.
 - Base plate: full width under the PCB, then a nose tapering to a flat front as wide as the gun block.
 - TT motors: gearbox and shaft at the rear, motor can forward. Mount wall inboard of the motor, nuts on the inboard face, screws through the 2 holes near the motor end.
@@ -92,6 +93,7 @@ make build/test/m3_fit.stl  # one part
 make build/vehicle/barrel.png
 make pcb                    # regenerate lib/pcb_*.scad after a .kicad_pcb change
 make mascots                # regenerate the traced tiger from its picture
+make heads                  # regenerate vehicle/deco_tiger_head.stl from the TRELLIS bust
 make clean
 ```
 
