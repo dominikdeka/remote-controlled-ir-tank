@@ -1,0 +1,12 @@
+Use the attached tiger bust picture as the reference for material, lighting, camera view and level of detail.
+
+Photo of a hand-sculpted {ANIMAL} head bust in plain matte grey clay, on a pure white seamless background. Three-quarter view from the front left, camera at eye level, the whole bust in frame with a margin around it. The {ANIMAL} looks straight ahead, head level, {MOUTH}, angry expression with a heavy brow.
+
+The bust is the head and a short thick neck that ends in a smooth rounded cut. No pedestal, no base, no plaque.
+
+Bold, chunky, stylised forms that must still read at 2 cm in a 3D print:
+{FEATURES}
+- few, wide, deep grooves for fur, feathers, scales or skin folds (no fine lines, no fine wrinkles)
+- compact head proportions, no thin parts (no thin ear edges, no needle-sharp tips, no thin teeth)
+
+Even soft studio light, a soft shadow under the bust, no strong highlights, no colour, no texture noise, no text.

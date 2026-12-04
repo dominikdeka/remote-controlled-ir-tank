@@ -1,0 +1,11 @@
+Black and white emblem of a {ANIMAL} head {VIEW}.
+
+Flat logo style: solid black, thick, uniform lines and filled black shapes on a pure white background. No grey, no gradients, no hatching, no texture, no text.
+
+Few large shapes. Every black line and every white gap must be at least 1/25 of the head height, so the emblem can be engraved 2 cm tall.
+
+Show the head with a short neck, cut straight at the back:
+{FEATURES}
+- an angry eye under a heavy brow
+
+Strong, aggressive look. Centred, filling a square frame with a small margin.
