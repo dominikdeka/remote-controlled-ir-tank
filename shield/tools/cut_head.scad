@@ -1,7 +1,7 @@
 // Writes a cut, turned and scaled head (cut_head in lib/deco_head.scad) as an STL, for a deco
-// part that imports it. The tiger and rhino heads: make heads (values in the Makefile).
-// Re-import of an exported head can fail in CGAL on very detailed models (the old tiger); those deco
-// parts call cut_head on the source directly.
+// part that imports it. All model heads come from make heads (values in the Makefile). Very
+// detailed models can fail in CGAL when the exported head is imported again; such a part would
+// have to call cut_head on the source directly.
 
 use <../lib/deco_head.scad>
 

@@ -1,6 +1,6 @@
 // Barrel fit in the gun block bore: short rings with barrel_fit_cl 0.1, 0.2, 0.3
 // (notches = tenths). Printed like the block, bore vertical. Try them with the
-// test/barrel_set barrels: the barrel should slide in by hand and stay put.
+// barrels (vehicle/barrel): the barrel should slide in by hand and stay put.
 
 use <../vehicle/barrel.scad>
 include <../lib/common.scad>

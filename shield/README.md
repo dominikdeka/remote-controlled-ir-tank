@@ -2,7 +2,17 @@
 
 3D-printable bodies for the IR tank and its controller, replacing the wooden prototypes (`docs/photos/prototype.jpg`). They fit the current PCBs and parts without changes.
 
-Status: the fit-test coupons, the vehicle parts (base plate, gun block, barrel, PCB standoffs) and the controller case are ready to print.
+Status: all parts are printed and tested (vehicle, controller, decorations, mascots).
+
+![Vehicle with the rhino heads](docs/images/vehicle.png)
+![Controller](docs/images/controller.png)
+
+Decoration heads for the gun block wall (bull, shark, tiger, rhino, eagle) and the matching mascots engraved on the controller:
+
+![Decoration heads](docs/images/heads.png)
+![Controller mascots](docs/images/mascots.png)
+
+The pictures are renders made by `make docs`.
 
 ## Contents
 
@@ -22,14 +32,17 @@ Status: the fit-test coupons, the vehicle parts (base plate, gun block, barrel, 
 | `controller/cover.scad` | Controller cover: palm rest, lid and side walls, one piece, hinged at the floor rear edge; round joystick hole |
 | `controller/joystick_sleeve.scad` | Two 10 mm sleeves between the controller PCB and the joystick module |
 | `controller/hinge_cap.scad` | Three caps glued on the cover pin stub tips, so the open cover cannot slide off the hinge |
+| `vehicle/deco_*.scad` | Decoration heads that hang on the gun block wall, two per STL (one for each side). Bull and shark are drawn in code; tiger, rhino and eagle are cut from TRELLIS meshes of the user's AI pictures (`make heads`) |
+| `lib/controller_mascots.scad` | Mascot line drawings engraved on the controller block top, one per pair (`pair_mascot`) |
 | `lib/controller_layout.scad` | Controller sizes and the outer shape shared by the case and the cover |
 | `vehicle/assembly_preview.scad`, `controller/assembly_preview.scad` | PCB + parts + layout placeholders, for checking, not printable |
 | `test/` | Fit-test coupons |
 | `docs/measurements.md` | Part sizes with source and status, open checklist |
+| `docs/images/` | README pictures, made by `make docs` |
 
 ## Render
 
-Needs OpenSCAD (tested with 2021.01) and Python 3 for `make pcb`.
+Needs OpenSCAD (tested with 2021.01), Python 3 for `make pcb` and ImageMagick for `make docs`.
 
 ```
 cd shield
@@ -38,12 +51,13 @@ make stl
 make png        # also build/vehicle/assembly_preview_{side,front,top}.png
 make pcb        # after changing a .kicad_pcb file
 make heads      # tiger, rhino and eagle decoration heads from vehicle/deco_*_trellis.stl
+make docs       # README pictures into docs/images/
 make clean
 ```
 
 ## Print
 
-Bambu Lab A1 mini, 0.4 mm nozzle, PLA or PETG, 0.2 mm layers, no supports. Each STL is already in print orientation.
+Bambu Lab A1 mini, 0.4 mm nozzle, Bambu PETG HF Black (all parts), 0.2 mm layers, no supports. Each STL is already in print orientation.
 
 Print the coupons first, in this order, and tune `clearance` in `lib/common.scad`:
 
@@ -58,9 +72,11 @@ Print the coupons first, in this order, and tune `clearance` in `lib/common.scad
 | `test/caster_holes` | Caster hole pattern (now 29 x 24, user: the printed plate was 1 mm short) on a 3 mm plate the size of the caster plate: lay the caster on it, pass M3 screws through both (done: holes match, plate is 40 x 34) |
 | `test/hinge` | Controller cover hinge: floor piece with three rings and a palm rest piece with three hubs and pin stubs, pin length in the ring 4 / 5 / 6 (notches 1 / 2 / 3). Stubs print round, slide in from the side, turn about 105 deg without binding |
 | `test/button_hole` | 24.2 mm button hole with clip recesses, panel behind the clips 1.0 / 1.5 / 2.0 thick (label); done: `btn_clip_panel_t` 2. Turn the button so its clips sit in the recesses |
-| `test/barrel_set` | Barrels 50 / 60 / 70 mm, same bore and wall, for hit precision at distance. One cap each. Straight bore, the barrel before the funnel |
+| `test/barrel_funnel` | Wide-beam barrels in three lengths: bore opening into a funnel to the muzzle, LED deeper; done: the 50 mm one is `vehicle/barrel` |
 | `test/barrel_fit` | Barrel fit in the gun block bore, clearance 0.1 / 0.2 / 0.3 (notches = tenths); done: `barrel_fit_cl` 0.2 |
-| `test/mascot_mark` | The pair mascot engraved on an upright plate, as on the controller block top (`name` at the top). Check the eye whites of the tiger |
+| `test/mascot_mark` | The pair mascot engraved on an upright plate, as on the controller block top (`name` at the top). Check the thinnest gaps (eye whites, about 0.5) |
+| `test/deco_hook` | Decoration mount: a wall piece with one pocket and three dummy heads, tab gap 0.2 / 0.1, 0.2 / 0.2, 0.4 / 0.2 (notches); done: 0.2 / 0.2 |
+| `test/flange_hook` | Gun block hooks: a plate strip with three slots and three flange pieces, hook play 0.1 / 0.2 / 0.3 (notches = tenths); done: `hook_vcl` 0.2 |
 | `test/tsop_gate` | TSOP seat section of the gun block and three gates, tab gap 0.1 / 0.2 / 0.3 (notches = tenths). Gate in: flush, no play; gate out: the receiver pair and wires lift out |
 
 Barrels print muzzle down. Use a brim for all three.
@@ -77,6 +93,7 @@ Vehicle parts, all in print orientation, no supports:
 | `vehicle/gun_block` | On the wall rear face, no brim. `barrel_fit_cl` is set from `test/barrel_fit`. Fitting: put the two wall hooks and the front T hook through their plate slots with the block 4 mm forward, slide it back, screw it down |
 | `vehicle/barrel` | Muzzle down, with a brim |
 | `vehicle/tsop_gate` | Upright, no brim |
+| `vehicle/deco_*` | Two heads per STL, back face (the neck cut) down, no supports. The model heads (tiger, rhino, eagle) have small overhangs at the ears, the fur and the horn or beak tip; they print fine. Drop the tab into the wall pocket from above |
 
 Controller case (`controller/case`): on the button block front face, no supports. Standoffs and rests are part of the case. Button holes are 24.2 with clip recesses, 2 mm behind the clips (from `test/button_hole`). Inside the block the floor edge bridges about 35 mm on each side of the middle strip. The front face edges end in a small 45 deg flat on the bed. Bend the button contacts before fitting: the block is 24 deep. The block top has an engraved mascot, head to the front (`pair_mascot` in `lib/controller_layout.scad`: `bull`, `eagle`, `shark`, `tiger` or `rhino`; one case without editing: `openscad -D 'pair_mascot="shark"' -o case_shark.stl controller/case.scad`). The floor side edges have 2.3 wide, 2 deep steps for the cover side walls.
 

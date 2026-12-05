@@ -7,12 +7,28 @@ use <barrel.scad>
 use <gun_block.scad>
 use <base_plate.scad>
 use <pcb_standoff.scad>
+use <deco_bull.scad>
+use <deco_shark.scad>
+use <deco_tiger.scad>
+use <deco_rhino.scad>
+use <deco_eagle.scad>
+
+// Head on both wall hooks: "bull", "shark", "tiger", "rhino", "eagle" or "".
+deco = "rhino";
 
 ground_z = -base_plate_t - plate_underside_h;
 axle_z = ground_z + wheel_d / 2;
 muzzle_y = block_y + barrel_len();
 
 echo(block_y = block_y, caster_y = caster_y, muzzle_y = muzzle_y);
+
+module deco_head_of(name) {
+    if (name == "bull") deco_bull();
+    else if (name == "shark") deco_shark();
+    else if (name == "tiger") deco_tiger();
+    else if (name == "rhino") deco_rhino();
+    else if (name == "eagle") deco_eagle();
+}
 
 color("tan", 0.8) base_plate();
 
@@ -36,6 +52,7 @@ translate([centre_x, block_y, 0]) {
     color("silver") translate([0, barrel_len(), gun_block_barrel_z()])
         rotate([90, 0, 0]) barrel();
     translate(gun_block_tsop_seat()) tsop_pair_ghost(tsop1730);
+    for (h = gun_block_deco_hooks()) color("dimgray") translate(h) deco_head_of(deco);
 }
 
 color("lightgray", 0.3) translate([plate_x0 - 40, -20, ground_z - 0.5])

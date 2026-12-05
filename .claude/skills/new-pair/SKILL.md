@@ -65,7 +65,7 @@ The user allows only cut, turn and scale: no reshaping, widening, flattening or 
 
 ### A5. Docs
 
-Update `shield/CLAUDE.md` (Layout: the `*_trellis.stl` and `*_head.stl` line; Design intent: one paragraph per head with size, cut, thin parts, overhang, "Not printed yet"), the `heads` comment in the Makefile, `shield/README.md` if a part is new, and the memory note `deco-from-model`. Offer the STL for printing. The user prints it and reports back; then record "printed" in CLAUDE.md.
+Update `shield/CLAUDE.md` (Layout: the `*_trellis.stl` and `*_head.stl` line; Design intent: one paragraph per head with size, cut, thin parts, overhang, "Not printed yet"), the `heads` comment in the Makefile, `shield/README.md` if a part is new, and the memory note `deco-from-model`. A new animal also goes into `docs/gallery.scad`, `deco_head_of()` in `vehicle/assembly_preview.scad` and `ANIMALS` in the Makefile; then `make docs` refreshes the README pictures. Offer the STL for printing. The user prints it and reports back; then record "printed" in CLAUDE.md.
 
 ## Part B: medallion (controller block top)
 
@@ -93,7 +93,7 @@ Work in a scratchpad folder with `scripts/emblem.py` (`python3 -I`):
 
 ### B3. Pair settings
 
-Set `pair_no` and `pair_mascot` in `controller_layout.scad` only for the controller the user is about to print. Record the new pair in the pairs comment and in CLAUDE.md (the controller paragraph lists each mascot with its size).
+Set `pair_no` and `pair_mascot` in `controller_layout.scad` only for the controller the user is about to print. Record the new pair in the pairs comment and in CLAUDE.md (the controller paragraph lists each mascot with its size). Run `make docs` so the mascot strip in the README shows it.
 
 ## Report
 

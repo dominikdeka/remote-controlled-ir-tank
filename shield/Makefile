@@ -20,13 +20,13 @@ VEHICLE_VIEWS := $(foreach v,side front top,$(BUILD)/vehicle/assembly_preview_$(
 # Gun block from the flange side (floor hooks) and straight from the front (decoration hooks).
 GUN_BLOCK_VIEWS := $(BUILD)/vehicle/gun_block_hooks.png $(BUILD)/vehicle/gun_block_front.png $(BUILD)/vehicle/gun_block_rear.png
 
-.PHONY: all stl png pcb heads clean
+.PHONY: all stl png pcb heads docs clean
 
 all: stl png
 
 stl: $(STL)
 
-png: $(PNG) $(VEHICLE_VIEWS) $(GUN_BLOCK_VIEWS) $(BUILD)/vehicle/deco_bull_front.png
+png: $(PNG) $(VEHICLE_VIEWS) $(GUN_BLOCK_VIEWS)
 
 $(BUILD)/%.stl: %.scad
 	@mkdir -p $(@D)
@@ -70,12 +70,32 @@ heads:
 	$(OPENSCAD) -D 'src="../vehicle/deco_eagle_trellis.stl"' -D 'src_turn=[90,0,0]' -D back_y=0.22 -D centre_x=0 \
 		-D low_z=-0.147 -D cut_z=-0.178 -D head_scale=42 -D bottom_z=-3.5 -o vehicle/deco_eagle_head.stl tools/cut_head.scad
 
+# README pictures, kept in the repo (unlike build/): the vehicle with the heads of
+# vehicle/assembly_preview.scad, the controller, the five heads and the five mascots.
+# The two strips need ImageMagick.
+ANIMALS := bull shark tiger rhino eagle
+
+docs: docs/images/vehicle.png docs/images/controller.png docs/images/heads.png docs/images/mascots.png
+
+docs/images/vehicle.png: vehicle/assembly_preview.scad
+	$(OPENSCAD) --camera=$(VIEW_front) $(VIEW_OPTS) -o $@ $<
+
+# From the front: the buttons and the engraved mascot.
+docs/images/controller.png: controller/assembly_preview.scad
+	$(OPENSCAD) --camera=0,0,0,50,0,200,0 $(VIEW_OPTS) -o $@ $<
+
+$(BUILD)/docs/head_%.png: docs/gallery.scad vehicle/deco_%.scad
+	@mkdir -p $(@D)
+	$(OPENSCAD) --render -D 'what="head"' -D 'name="$*"' --camera=0,0,0,70,0,140,0 $(VIEW_OPTS) -o $@ $<
+
+$(BUILD)/docs/mascot_%.png: docs/gallery.scad lib/controller_mascots.scad
+	@mkdir -p $(@D)
+	$(OPENSCAD) -D 'what="mascot"' -D 'name="$*"' --camera=0,0,0,0,0,0,0 --projection=o $(VIEW_OPTS) -o $@ $<
+
+docs/images/heads.png docs/images/mascots.png: docs/images/%s.png: $(foreach a,$(ANIMALS),$(BUILD)/docs/%_$(a).png)
+	montage -trim $^ -tile 5x1 -geometry 360x360+12+12 -depth 8 PNG8:$@
+
 clean:
 	rm -rf $(BUILD)
 
 -include $(wildcard $(BUILD)/*/*.d)
-
-# Printed back face down, so looking down on the print (turned 180, horns up) is looking at the bull's face.
-$(BUILD)/vehicle/deco_bull_front.png: vehicle/deco_bull.scad
-	@mkdir -p $(@D)
-	$(OPENSCAD) -d $@.d --render --camera=0,0,0,0,0,180,0 --projection=o $(VIEW_OPTS) -o $@ $<
