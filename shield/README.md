@@ -15,6 +15,7 @@ Status: the fit-test coupons, the vehicle parts (base plate, gun block, barrel, 
 | `lib/vehicle_layout.scad` | Vehicle layout: plate size, axle, caster and gun block positions |
 | `vehicle/base_plate.scad` | Base plate with the motor walls and the caster spacer |
 | `vehicle/pcb_standoff.scad` | PCB standoff sleeves and corner rests |
+| `vehicle/pcb_rest.scad` | One corner rest (no hole), as a spare |
 | `vehicle/gun_block.scad` | Gun block with the wall, barrel bore, TSOP seat and wire channel |
 | `vehicle/tsop_gate.scad` | Removable rear part of the TSOP seat; pull it up to take the receivers out with their wires |
 | `controller/case.scad` | Controller case: floor with standoffs and the button block, one piece |
@@ -70,6 +71,7 @@ Vehicle parts, all in print orientation, no supports:
 |---|---|
 | `vehicle/base_plate` | Top face on the bed (the motor walls and the caster spacer grow up). Print `test/tt_motor_mount`, `test/m3_fit` and `test/caster_mount` first |
 | `vehicle/pcb_standoff` | 3 sleeves and 3 rests (2 mm, one spare each); rests peg up |
+| `vehicle/pcb_rest` | One rest from the set above, peg up |
 | `controller/joystick_sleeve` | Standing. The joystick module sits on a pin header 10 mm above the PCB; M3 x 20 from the module top through the sleeve and the PCB, nut in the case floor |
 | `controller/hinge_cap` | Six 7.6 x 3 discs (`cap_count`, three per controller), pocket up. Glue one on each pin stub tip, left of each ring (see Controller cover) |
 | `vehicle/gun_block` | On the wall rear face, no brim. `barrel_fit_cl` is set from `test/barrel_fit`. Fitting: put the two wall hooks and the front T hook through their plate slots with the block 4 mm forward, slide it back, screw it down |
