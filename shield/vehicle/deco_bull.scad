@@ -92,4 +92,5 @@ module deco_bull() {
     }
 }
 
-rotate([90, 0, 0]) deco_bull();
+// Two copies: one for each side of the wall.
+for (x = [-17.5, 17.5]) translate([x, 0, 0]) rotate([90, 0, 0]) deco_bull();

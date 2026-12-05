@@ -53,13 +53,13 @@ The user allows only cut, turn and scale: no reshaping, widening, flattening or 
   - `back_y`: far enough behind the ears that the model's own nape hides the mount, but at most 25 long ((back_y + 0.5) * scale). Too close to the head, the mount core shows as a flat-sided box.
   - `low_z = top_z - 21 / head_scale` puts the top at 17.5 with `bottom_z = -3.5`. `centre_x` comes from symfit.
 - Add one line to the `heads` rule in `shield/Makefile` (copy the tiger or rhino line). Run `make heads`; the other heads must not change (`git diff --stat`).
-- `shield/vehicle/deco_<animal>.scad`: copy `deco_rhino.scad` and rewrite the header (source, picture, cut, overhangs).
+- `shield/vehicle/deco_<animal>.scad`: copy `deco_rhino.scad` (its last line places two copies, one per wall side) and rewrite the header (source, picture, cut, overhangs).
 - `make build/vehicle/deco_<animal>.stl`: no WARNING, no assert.
 
 ### A4. Checks and renders
 
 - `scripts/render_views.sh deco_<animal> <scratchpad>`: front, side, 3/4, top at a fixed scale, print orientation, and the fit on the gun block hooks. Open the PNGs with `code -r`. Judge them critically: at 2 cm the head must read as the animal from the front and the side.
-- `meshtool.py overhang shield/build/vehicle/deco_<animal>.stl`: report the area besides the mount bridge (about 106) and where it is. For comparison, rhino 38, eagle 18, tiger 96 (cheek fur; it printed fine).
+- `meshtool.py overhang shield/build/vehicle/deco_<animal>.stl`: the build STL holds two copies, so halve the total; report the area per head besides the mount bridge (about 106) and where it is. For comparison per head, rhino 38, eagle 18, tiger 96 (cheek fur; it printed fine).
 - `meshtool.py sections shield/vehicle/deco_<animal>_head.stl z 14,15,16,17` (ears) and other planes through horns, fangs and tips: mean width under 0.8 prints badly with a 0.4 nozzle, under 0.4 not at all.
 - For a replacement, add an old/new sheet: same cameras, old in another colour.
 

@@ -87,4 +87,5 @@ module deco_shark() {
 
 assert(front_y * head_scale.y <= max_len, "shark longer than the decoration limit");
 
-rotate([90, 0, 0]) deco_shark();
+// Two copies: one for each side of the wall.
+for (x = [-17.5, 17.5]) translate([x, 0, 0]) rotate([90, 0, 0]) deco_shark();

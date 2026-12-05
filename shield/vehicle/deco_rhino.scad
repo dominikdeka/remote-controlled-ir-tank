@@ -10,4 +10,5 @@ use <../lib/deco_head.scad>
 
 module deco_rhino() deco_head() import("deco_rhino_head.stl", convexity = 10);
 
-rotate([90, 0, 0]) deco_rhino();
+// Two copies: one for each side of the wall.
+for (x = [-17.5, 17.5]) translate([x, 0, 0]) rotate([90, 0, 0]) deco_rhino();
